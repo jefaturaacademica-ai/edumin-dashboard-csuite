@@ -33,6 +33,10 @@
     {
       "source": "/analitica-avanzada",
       "destination": "/analitica-avanzada.html"
+    },
+    {
+      "source": "/academico",
+      "destination": "/academico.html"
     }
   ],
   "headers": [
