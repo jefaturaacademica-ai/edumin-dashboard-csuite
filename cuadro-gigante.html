@@ -382,7 +382,6 @@
     <button id="btnModoFinanciero" onclick="switchMasterMode('FINANCIERO')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-xs font-black transition-all duration-300 flex items-center justify-center gap-2.5 shadow-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white border border-blue-400/40 cursor-pointer">
       <i class="fa-solid fa-sack-dollar text-amber-300 text-sm"></i>
       <span>MÓDULO FINANCIERO & CARTERA</span>
-      <span id="badgeFinCount" class="px-2 py-0.5 text-[10px] bg-blue-900/70 rounded-full border border-blue-400/40 text-blue-200 font-mono">301</span>
     </button>
     
     <!-- BOTÓN MÓDULO ACADÉMICO -->
@@ -402,7 +401,7 @@
     
     <div class="text-xs text-slate-400 flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span id="masterModeStatusText" class="font-medium">Modo Activo: <strong class="text-white">Financiero & Cartera (En Vivo)</strong></span>
+      <span id="masterModeStatusText" class="font-medium">Modo Activo: <strong class="text-white">Financiero & Cartera</strong></span>
     </div>
   </div>
 </div>
@@ -7606,9 +7605,8 @@ function switchMasterMode(mode) {
     if (btnAcad) {
       btnAcad.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-xs font-black transition-all duration-300 flex items-center justify-center gap-2.5 text-slate-400 hover:text-white hover:bg-slate-900/70 border border-transparent cursor-pointer';
     }
-    const tot = (window.GIANT_DATA || []).length || 300;
     if (statusText) {
-      statusText.innerHTML = `Modo Activo: <strong class="text-white">Financiero & Cartera (${tot} Alumnos)</strong>`;
+      statusText.innerHTML = 'Modo Activo: <strong class="text-white">Financiero & Cartera</strong>';
     }
     if (navFin) navFin.classList.remove('hidden');
     if (viewAcad) viewAcad.classList.add('hidden');
@@ -8179,18 +8177,8 @@ function normalizeDniHelper(d) {
 function updateAllStudentCountBadges(tot) {
   const elTopBadge = document.getElementById('topHeaderBadgeAlumnos');
   if (elTopBadge) elTopBadge.innerText = `${tot} ALUMNOS PROCESADOS`;
-  const elBadgeFin = document.getElementById('badgeFinCount');
-  if (elBadgeFin) elBadgeFin.innerText = tot;
   const elBtnAll = document.getElementById('btnAcadAllCount');
   if (elBtnAll) elBtnAll.innerText = tot;
-  const statusText = document.getElementById('masterModeStatusText');
-  if (statusText) {
-    if (currentMasterMode === 'ACADEMICO') {
-      statusText.innerHTML = `Modo Activo: <strong class="text-cyan-300">Académico & Retención (${tot} Alumnos)</strong>`;
-    } else {
-      statusText.innerHTML = `Modo Activo: <strong class="text-white">Financiero & Cartera (${tot} Alumnos)</strong>`;
-    }
-  }
   const elHeroTot = document.getElementById('heroTotalAlumnos');
   if (elHeroTot) elHeroTot.innerText = `${tot} estudiantes`;
   const elGaugeTot = document.getElementById('gaugeTotalText');
