@@ -3337,6 +3337,27 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
         const mes = r.mes_ingreso || 'Otros';
         if (!activeMonths.has(mes)) return false;
 
+        // Left Slicers sync (Asesora, Enfoque de Programa, Modalidad, Estado, Canal)
+        if (typeof biFilterAsesora !== 'undefined' && biFilterAsesora !== 'ALL' && (r.asesora || '') !== biFilterAsesora) return false;
+        if (typeof biFilterProgramaTipos !== 'undefined' && biFilterProgramaTipos.size < 3) {
+          const dipName = (r.diplomado_comercial || r.diplomado_admin || '').toUpperCase();
+          const isCert = dipName.includes('CERTIFICADO');
+          const isIA = dipName.includes('CURSO IA') || dipName.includes('INTELIGENCIA ARTIFICIAL');
+          const tipo = isCert ? 'CERTIFICADOS' : (isIA ? 'IA' : 'DIPLOMADOS');
+          if (!biFilterProgramaTipos.has(tipo)) return false;
+        }
+        if (typeof biFilterModalidad !== 'undefined' && biFilterModalidad !== 'ALL') {
+          const isContado = (r.financiamiento_q10 === 0 && (r.deuda_q10 || 0) === 0);
+          if (biFilterModalidad === 'CONTADO' && !isContado) return false;
+          if (biFilterModalidad === 'CUOTAS' && isContado) return false;
+        }
+        if (typeof biFilterEstado !== 'undefined' && biFilterEstado !== 'ALL') {
+          const hasDeuda = (r.deuda_q10 || 0) > 0;
+          if (biFilterEstado === 'AL_DIA' && hasDeuda) return false;
+          if (biFilterEstado === 'CON_DEUDA' && !hasDeuda) return false;
+        }
+        if (typeof biFilterCanal !== 'undefined' && biFilterCanal !== 'ALL' && (r.origen || '') !== biFilterCanal) return false;
+
         // Text Search
         if (!q) return true;
         const text = `${r.nombre_comercial} ${r.dni} ${r.diplomado_comercial} ${r.pagare_q10} ${r.recibo_q10} ${r.comprobante_admin}`.toLowerCase();
@@ -5042,6 +5063,7 @@ function applyBiFilters() {
   });
 
   currentBiFilteredData = filtered;
+  if (typeof filterGiantTable === 'function') filterGiantTable();
 
   // 1. Update KPI Scorecards
   const totalAlumnos = filtered.length;
