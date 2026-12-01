@@ -571,6 +571,19 @@
         </div>
       </div>
 
+      <!-- SLICER: TIPO DE PROGRAMA (EXCLUIR CERTIFICADOS) -->
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-layer-group text-cyan-400"></i> Enfoque de Programa:
+        </div>
+        <div class="grid grid-cols-2 gap-1">
+          <button onclick="setBiProgramaTipo('ALL')" id="biProgTipo-ALL" class="bi-progtipo-btn active px-1.5 py-1 text-[11px] font-bold rounded-lg bg-blue-600 text-white shadow-sm border border-blue-400 text-center transition cursor-pointer">Todos</button>
+          <button onclick="setBiProgramaTipo('DIP_IA')" id="biProgTipo-DIP_IA" class="bi-progtipo-btn px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 text-cyan-300 border border-slate-700 text-center hover:bg-slate-700 transition cursor-pointer" title="Excluye todos los Certificados y muestra solo Diplomados + Curso IA">Sin Certificados</button>
+          <button onclick="setBiProgramaTipo('DIPLOMADOS')" id="biProgTipo-DIPLOMADOS" class="bi-progtipo-btn px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-center hover:bg-slate-700 transition cursor-pointer">Solo Diplomados</button>
+          <button onclick="setBiProgramaTipo('IA')" id="biProgTipo-IA" class="bi-progtipo-btn px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 text-emerald-300 border border-slate-700 text-center hover:bg-slate-700 transition cursor-pointer">Solo Curso IA</button>
+        </div>
+      </div>
+
       <!-- SLICER 4: MODALIDAD DE PAGO (CONTADO VS CUOTAS) -->
       <div class="space-y-1.5">
         <div class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
@@ -4607,6 +4620,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
 let biFilterYear = '2026';
 let biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']);
 let biFilterAsesora = 'ALL';
+let biFilterProgramaTipo = 'ALL';
 let biFilterModalidad = 'ALL';
 let biFilterEstado = 'ALL';
 let biFilterCanal = 'ALL';
@@ -5001,6 +5015,16 @@ function applyBiFilters() {
 
     // Asesora
     if (biFilterAsesora !== 'ALL' && (r.asesora || '') !== biFilterAsesora) return false;
+
+    // Enfoque de Programa (Excluir Certificados / Solo Diplomados / Solo IA)
+    if (biFilterProgramaTipo !== 'ALL') {
+      const dipName = (r.diplomado_comercial || r.diplomado_admin || '').toUpperCase();
+      const isCert = dipName.includes('CERTIFICADO');
+      const isIA = dipName.includes('CURSO IA') || dipName.includes('INTELIGENCIA ARTIFICIAL');
+      if (biFilterProgramaTipo === 'DIP_IA' && isCert) return false;
+      if (biFilterProgramaTipo === 'DIPLOMADOS' && (isCert || isIA)) return false;
+      if (biFilterProgramaTipo === 'IA' && !isIA) return false;
+    }
 
     // Modalidad
     const isContado = (r.financiamiento_q10 === 0 && (r.deuda_q10 || 0) === 0);
@@ -5513,6 +5537,19 @@ function setBiAsesora(as) {
   applyBiFilters();
 }
 
+function setBiProgramaTipo(tipo) {
+  biFilterProgramaTipo = tipo;
+  ['ALL', 'DIP_IA', 'DIPLOMADOS', 'IA'].forEach(k => {
+    const b = document.getElementById(`biProgTipo-${k}`);
+    if (b) {
+      b.className = (k === tipo)
+        ? 'bi-progtipo-btn active px-1.5 py-1 text-[11px] font-bold rounded-lg bg-blue-600 text-white shadow-sm border border-blue-400 text-center transition cursor-pointer'
+        : 'bi-progtipo-btn px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-center hover:bg-slate-700 transition cursor-pointer';
+    }
+  });
+  applyBiFilters();
+}
+
 function setBiModalidad(mod) {
   biFilterModalidad = mod;
   ['ALL', 'CONTADO', 'CUOTAS'].forEach(k => {
@@ -5543,6 +5580,7 @@ function resetBiFilters() {
   biFilterYear = '2026';
   biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']);
   biFilterAsesora = 'ALL';
+  biFilterProgramaTipo = 'ALL';
   biFilterModalidad = 'ALL';
   biFilterEstado = 'ALL';
   biFilterCanal = 'ALL';
@@ -5552,6 +5590,7 @@ function resetBiFilters() {
 
   setBiYear('2026');
   setBiAsesora('ALL');
+  setBiProgramaTipo('ALL');
   setBiModalidad('ALL');
   setBiEstado('ALL');
   updateBiMonthsUI();
