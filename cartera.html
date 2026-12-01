@@ -3225,7 +3225,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
     // =========================================================================
     // MONTH FILTERING & DYNAMIC KPI RECALCULATION LOGIC
     // =========================================================================
-    const ALL_MONTHS_LIST = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+    const ALL_MONTHS_LIST = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     let activeMonths = new Set(ALL_MONTHS_LIST);
 
     function updateMonthPillsUI() {
@@ -3382,7 +3382,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
       tbody.innerHTML = '';
 
       const src = customData || window.GIANT_DATA || [];
-      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
       
       const stats = {};
       months.forEach(m => {
@@ -4289,7 +4289,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
     }
 
     function calcFlujoMonthlyStats() {
-      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
       const stats = {};
       months.forEach(m => {
         stats[m] = { count: 0, pactado: 0, pagado: 0, c1: 0, c2_4: 0, deuda: 0 };
@@ -4606,7 +4606,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
 // =========================================================================
 
 let biFilterYear = '2026';
-let biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre']);
+let biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']);
 let biFilterAsesora = 'ALL';
 let biFilterModalidad = 'ALL';
 let biFilterEstado = 'ALL';
@@ -4720,7 +4720,7 @@ function createBiCharts() {
         onClick: (evt, elements) => {
           if (elements.length > 0) {
             const idx = elements[0].index;
-            const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+            const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
             toggleBiMonth(months[idx]);
           }
         }
@@ -5114,7 +5114,7 @@ function applyBiFilters() {
   }
 
   // 3. Update Standard Charts (1, 2, 3, 4, 5, 6, 7, 8)
-  const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+  const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   const c1Data = monthNames.map(m => filtered.filter(x => x.mes_ingreso === m).length);
   const c5Pact = monthNames.map(m => filtered.filter(x => x.mes_ingreso === m).reduce((a, b) => a + (b.pactado_comercial || b.pactado_q10 || 0), 0));
   const c5Rec = monthNames.map(m => filtered.filter(x => x.mes_ingreso === m).reduce((a, b) => a + (b.pagado_q10 || 0), 0));
@@ -5447,7 +5447,7 @@ function setBiYear(yr) {
 }
 
 function toggleBiMonth(m) {
-  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   if (biFilterMonths.size === allMonthsList.length) {
     // User wants to isolate this month
     biFilterMonths = new Set([m]);
@@ -5467,7 +5467,7 @@ function toggleBiMonth(m) {
 }
 
 function selectAllBiMonths() {
-  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   biFilterMonths = new Set(allMonthsList);
   updateBiMonthsUI();
   applyBiFilters();
@@ -5484,7 +5484,7 @@ function selectBiSemester(sem) {
 }
 
 function updateBiMonthsUI() {
-  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   allMonthsList.forEach(m => {
     const btn = document.getElementById(`biMonth-${m}`);
     if (btn) {
@@ -5542,7 +5542,7 @@ function setBiEstado(est) {
 
 function resetBiFilters() {
   biFilterYear = '2026';
-  biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre']);
+  biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']);
   biFilterAsesora = 'ALL';
   biFilterModalidad = 'ALL';
   biFilterEstado = 'ALL';
@@ -5639,7 +5639,7 @@ function drilldownToCuadroGiganteFromBi() {
       tbody.innerHTML = '';
       tfoot.innerHTML = '';
 
-      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
       const stats = {};
       months.forEach(m => {
         stats[m] = { count: 0, pactado: 0, pagado: 0, c1: 0, c2: 0, c3: 0, c4: 0, deuda: 0 };
