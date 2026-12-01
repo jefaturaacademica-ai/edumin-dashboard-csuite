@@ -533,14 +533,14 @@
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-xs font-bold text-slate-300">
           <span class="flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-indigo-400"></i> Meses de Ingreso:</span>
-          <span id="biSelectedMonthsCount" class="text-[10px] font-mono text-indigo-400 font-bold">11 meses</span>
+          <span id="biSelectedMonthsCount" class="text-[10px] font-mono text-indigo-400 font-bold">12 meses</span>
         </div>
 
         <!-- Presets rápidos para selección múltiple -->
         <div class="grid grid-cols-3 gap-1 text-[10px]">
-          <button onclick="selectAllBiMonths()" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Todos (11)</button>
+          <button onclick="selectAllBiMonths()" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Todos (12)</button>
           <button onclick="selectBiSemester(1)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Ene - Jun</button>
-          <button onclick="selectBiSemester(2)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Jul - Nov</button>
+          <button onclick="selectBiSemester(2)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Jul - Dic</button>
         </div>
 
         <!-- Cuadrícula interactiva de meses -->
@@ -556,7 +556,7 @@
           <button onclick="toggleBiMonth('Septiembre')" id="biMonth-Septiembre" class="bi-month-btn active px-1.5 py-1 text-[11px] font-bold rounded bg-blue-600 text-white border border-blue-400 text-center transition cursor-pointer">Set</button>
           <button onclick="toggleBiMonth('Octubre')" id="biMonth-Octubre" class="bi-month-btn active px-1.5 py-1 text-[11px] font-bold rounded bg-blue-600 text-white border border-blue-400 text-center transition cursor-pointer">Oct</button>
           <button onclick="toggleBiMonth('Noviembre')" id="biMonth-Noviembre" class="bi-month-btn active px-1.5 py-1 text-[11px] font-bold rounded bg-blue-600 text-white border border-blue-400 text-center transition cursor-pointer">Nov</button>
-          <button disabled class="px-1.5 py-1 text-[11px] font-medium rounded bg-slate-900/40 text-slate-600 border border-slate-800 text-center cursor-not-allowed">Dic</button>
+          <button onclick="toggleBiMonth('Diciembre')" id="biMonth-Diciembre" class="bi-month-btn active px-1.5 py-1 text-[11px] font-bold rounded bg-blue-600 text-white border border-blue-400 text-center transition cursor-pointer">Dic</button>
         </div>
       </div>
 
@@ -1148,7 +1148,7 @@
           </div>
 
           <div class="text-[11px] text-slate-400 flex items-center gap-2">
-            <span id="monthFilterStatusText" class="font-semibold text-blue-400">Mostrando 11 de 11 meses (301 alumnos)</span>
+            <span id="monthFilterStatusText" class="font-semibold text-blue-400">Mostrando 12 de 12 meses (301 alumnos)</span>
           </div>
         </div>
 
@@ -1165,6 +1165,7 @@
           <button onclick="toggleMonthPill('Septiembre')" id="mpill-Septiembre" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Set (41)</button>
           <button onclick="toggleMonthPill('Octubre')" id="mpill-Octubre" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Oct (38)</button>
           <button onclick="toggleMonthPill('Noviembre')" id="mpill-Noviembre" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Nov (26)</button>
+          <button onclick="toggleMonthPill('Diciembre')" id="mpill-Diciembre" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Dic (1)</button>
         </div>
       </div>
 
@@ -2051,7 +2052,7 @@
             </div>
             <p class="text-[10px] text-slate-400">Curva continua de recaudación real mensual • <em>Clic en un mes para filtrar el informe</em></p>
           </div>
-          <span class="text-[10px] text-indigo-300 font-mono font-bold">Ene - Nov 2026</span>
+          <span class="text-[10px] text-indigo-300 font-mono font-bold">Ene - Dic 2026</span>
         </div>
         <div class="h-64 w-full relative">
           <canvas id="pbiMonthlyAreaChart"></canvas>
@@ -3224,7 +3225,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
     // =========================================================================
     // MONTH FILTERING & DYNAMIC KPI RECALCULATION LOGIC
     // =========================================================================
-    const ALL_MONTHS_LIST = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+    const ALL_MONTHS_LIST = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
     let activeMonths = new Set(ALL_MONTHS_LIST);
 
     function updateMonthPillsUI() {
@@ -3259,7 +3260,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
       const statusText = document.getElementById('monthFilterStatusText');
       if (statusText) {
         if (isAll) {
-          statusText.innerText = 'Mostrando todos los 11 meses (301 alumnos)';
+          statusText.innerText = 'Mostrando todos los 12 meses (301 alumnos)';
           statusText.className = 'font-semibold text-blue-400';
         } else if (isExclude) {
           statusText.innerText = 'Filtro Activo: Solo Históricos Ene - Jul (149 alumnos, excluidos recientes)';
@@ -3381,7 +3382,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
       tbody.innerHTML = '';
 
       const src = customData || window.GIANT_DATA || [];
-      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
       
       const stats = {};
       months.forEach(m => {
@@ -3775,7 +3776,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
       if (topBadge) topBadge.textContent = `${total} ALUMNOS PROCESADOS`;
       if (typeof updateAllStudentCountBadges === 'function') updateAllStudentCountBadges(total);
       const mStatus = document.getElementById('monthFilterStatusText');
-      if (mStatus) mStatus.textContent = `Mostrando 11 de 11 meses (${total} alumnos)`;
+      if (mStatus) mStatus.textContent = `Mostrando 12 de 12 meses (${total} alumnos)`;
       const btnAll = document.getElementById('btnFilterMonthAll');
       if (btnAll) btnAll.textContent = `Todos los Meses (${total})`;
       const pbiSubtitle = document.getElementById('pbiDatasetSubtitle');
@@ -4288,7 +4289,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
     }
 
     function calcFlujoMonthlyStats() {
-      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
       const stats = {};
       months.forEach(m => {
         stats[m] = { count: 0, pactado: 0, pagado: 0, c1: 0, c2_4: 0, deuda: 0 };
@@ -4605,7 +4606,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
 // =========================================================================
 
 let biFilterYear = '2026';
-let biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre']);
+let biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre']);
 let biFilterAsesora = 'ALL';
 let biFilterModalidad = 'ALL';
 let biFilterEstado = 'ALL';
@@ -4719,7 +4720,7 @@ function createBiCharts() {
         onClick: (evt, elements) => {
           if (elements.length > 0) {
             const idx = elements[0].index;
-            const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+            const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
             toggleBiMonth(months[idx]);
           }
         }
@@ -5113,7 +5114,7 @@ function applyBiFilters() {
   }
 
   // 3. Update Standard Charts (1, 2, 3, 4, 5, 6, 7, 8)
-  const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+  const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
   const c1Data = monthNames.map(m => filtered.filter(x => x.mes_ingreso === m).length);
   const c5Pact = monthNames.map(m => filtered.filter(x => x.mes_ingreso === m).reduce((a, b) => a + (b.pactado_comercial || b.pactado_q10 || 0), 0));
   const c5Rec = monthNames.map(m => filtered.filter(x => x.mes_ingreso === m).reduce((a, b) => a + (b.pagado_q10 || 0), 0));
@@ -5446,7 +5447,7 @@ function setBiYear(yr) {
 }
 
 function toggleBiMonth(m) {
-  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
   if (biFilterMonths.size === allMonthsList.length) {
     // User wants to isolate this month
     biFilterMonths = new Set([m]);
@@ -5466,7 +5467,7 @@ function toggleBiMonth(m) {
 }
 
 function selectAllBiMonths() {
-  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
   biFilterMonths = new Set(allMonthsList);
   updateBiMonthsUI();
   applyBiFilters();
@@ -5476,14 +5477,14 @@ function selectBiSemester(sem) {
   if (sem === 1) {
     biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio']);
   } else {
-    biFilterMonths = new Set(['Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre']);
+    biFilterMonths = new Set(['Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']);
   }
   updateBiMonthsUI();
   applyBiFilters();
 }
 
 function updateBiMonthsUI() {
-  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+  const allMonthsList = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
   allMonthsList.forEach(m => {
     const btn = document.getElementById(`biMonth-${m}`);
     if (btn) {
@@ -5541,7 +5542,7 @@ function setBiEstado(est) {
 
 function resetBiFilters() {
   biFilterYear = '2026';
-  biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre']);
+  biFilterMonths = new Set(['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre']);
   biFilterAsesora = 'ALL';
   biFilterModalidad = 'ALL';
   biFilterEstado = 'ALL';
@@ -5638,7 +5639,7 @@ function drilldownToCuadroGiganteFromBi() {
       tbody.innerHTML = '';
       tfoot.innerHTML = '';
 
-      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Diciembre'];
       const stats = {};
       months.forEach(m => {
         stats[m] = { count: 0, pactado: 0, pagado: 0, c1: 0, c2: 0, c3: 0, c4: 0, deuda: 0 };
