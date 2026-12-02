@@ -2804,13 +2804,13 @@
         </div>
       </div>
 
-      <!-- GRÁFICO 2: BARRAS COMPARATIVAS POR PLATAFORMA (SKOOL IA VS Q10 DIPLOMADOS) -->
+      <!-- GRÁFICO 2: DISTRIBUCIÓN POR CANTIDAD DE PROGRAMAS (COL. N) -->
       <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-3 lg:col-span-2">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2">
           <h4 class="text-xs font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-bars-progress text-indigo-400"></i> Estado Académico por Escuela: Skool IA vs Q10 Diplomados
+            <i class="fa-solid fa-layer-group text-indigo-400"></i> Distribución por Cantidad de Programas Matriculados (Col. N)
           </h4>
-          <span class="text-[10px] text-indigo-300 font-mono">Avance & Retención</span>
+          <span class="text-[10px] text-indigo-300 font-mono">Básicos vs Multi-Programa / Ilimitados</span>
         </div>
         <div class="relative h-56 w-full">
           <canvas id="chartAcadEscuelas"></canvas>
@@ -7754,7 +7754,9 @@ function switchMasterMode(mode) {
 // 2. INICIALIZAR Y RENDERIZAR SUITE ACADÉMICA
 // =========================================================================
 function initAcademicSuite() {
-  const data = window.GIANT_DATA || [];
+  const data = (window.ACADEMICO_SHEET_DATA && window.ACADEMICO_SHEET_DATA.length > 0)
+    ? window.ACADEMICO_SHEET_DATA
+    : (window.GIANT_DATA || []);
   if (!data || data.length === 0) return;
 
   // Calcular KPIs en vivo
@@ -7847,36 +7849,29 @@ function renderAcademicCharts(activos, alerta, critico, egresados, skoolCount, q
   if (ctx2) {
     if (acadCharts.escuelas) acadCharts.escuelas.destroy();
     
-    // Contar egresados vs en curso por escuela
-    const data = window.GIANT_DATA || [];
-    let skoolEnCurso = 0, skoolEgr = 0;
-    let q10EnCurso = 0, q10Egr = 0;
+    const dataSrc = (window.ACADEMICO_SHEET_DATA && window.ACADEMICO_SHEET_DATA.length > 0)
+      ? window.ACADEMICO_SHEET_DATA
+      : (window.GIANT_DATA || []);
+    let p0 = 0, p1 = 0, p23 = 0, p4plus = 0;
     
-    data.forEach(s => {
-      const acad = s.academico || {};
-      const isSkool = acad.fuente === 'SKOOL';
-      const isEgr = acad.semaforo === 'EGRESADO';
-      if (isSkool) {
-        if (isEgr) skoolEgr++; else skoolEnCurso++;
-      } else {
-        if (isEgr) q10Egr++; else q10EnCurso++;
-      }
+    dataSrc.forEach(s => {
+      const n = parseInt((s.academico || {}).cant_dip || 0, 10);
+      if (n === 0) p0++;
+      else if (n === 1) p1++;
+      else if (n <= 3) p23++;
+      else p4plus++;
     });
 
     acadCharts.escuelas = new Chart(ctx2, {
       type: 'bar',
       data: {
-        labels: ['Skool (Curso IA: 96)', 'Campus Q10 (Diplomados: 203)'],
+        labels: ['Sin Matrícula (0)', '1 Programa', '2 - 3 Programas', '4+ Programas (Ilimitados)'],
         datasets: [
           {
-            label: 'En Curso / Activos',
-            data: [skoolEnCurso, q10EnCurso],
-            backgroundColor: '#06b6d4'
-          },
-          {
-            label: 'Egresados / Certificados',
-            data: [skoolEgr, q10Egr],
-            backgroundColor: '#8b5cf6'
+            label: 'Alumnos',
+            data: [p0, p1, p23, p4plus],
+            backgroundColor: ['#475569', '#06b6d4', '#3b82f6', '#8b5cf6'],
+            borderRadius: 6
           }
         ]
       },
@@ -7884,18 +7879,20 @@ function renderAcademicCharts(activos, alerta, critico, egresados, skoolCount, q
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          x: { stacked: true, grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 11, weight: 'bold' } } },
-          y: { stacked: true, grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } }
+          x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 11, weight: 'bold' } } },
+          y: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } }
         },
         plugins: {
-          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 }, color: '#cbd5e1' } }
+          legend: { display: false }
         }
       }
     });
   }
 
   // Chart 3: Estado de Culminación (Columna Z)
-  const data = window.GIANT_DATA || [];
+  const data = (window.ACADEMICO_SHEET_DATA && window.ACADEMICO_SHEET_DATA.length > 0)
+    ? window.ACADEMICO_SHEET_DATA
+    : (window.GIANT_DATA || []);
   const ctx3 = document.getElementById('chartAcadCulminacion');
   if (ctx3) {
     if (acadCharts.culminacion) acadCharts.culminacion.destroy();
@@ -8505,6 +8502,50 @@ async function syncGoogleSheetsLive(isSilent = false) {
           estado_culminacion: am.estado_culminacion || 'SIN NOTAS'
         };
       }
+    }
+
+    // Guardar también lista exclusiva de la hoja ACADEMICO para /academico
+    const acadOnlyList = [];
+    if (resA.ok) {
+      Object.entries(acadMap).forEach(([nd, am]) => {
+        const matchFin = data.find(x => normalizeDniHelper(x.dni) === nd);
+        const ult = am.ultimo_acceso || 'Sin registro';
+        const days = calculateDaysHelper(ult);
+        const estLower = (am.estado || '').toLowerCase();
+        const certUpper = (am.certificados || '').toUpperCase();
+        const isEgresado = estLower.includes('egresado') || estLower.includes('complet') || certUpper === 'SI';
+        acadOnlyList.push({
+          dni: matchFin ? matchFin.dni : nd,
+          nombre_comercial: matchFin ? matchFin.nombre_comercial : (am.programas || nd),
+          diplomado_comercial: am.programas || (matchFin ? matchFin.diplomado_comercial : '-'),
+          telefono: matchFin ? matchFin.telefono : '',
+          deuda_q10: matchFin ? matchFin.deuda_q10 : 0,
+          academico: {
+            fuente: 'Q10_CAMPUS',
+            fuente_label: am.plataforma || 'Campus Q10',
+            programa: am.programas || '-',
+            cant_dip: am.cant_dip || 0,
+            ultimo_acceso: ult,
+            dias_sin_ingresar: days,
+            semaforo: isEgresado ? 'EGRESADO' : (days <= 7 ? 'ACTIVO' : (days <= 30 ? 'ALERTA' : 'CRITICO')),
+            avance: am.avance || '0 %',
+            tiempo_plataforma: am.plan ? `Plan: ${am.plan} (${am.cant_dip || 0} dip.)` : 'Campus Q10',
+            estado_academico: am.estado || 'En curso',
+            promedio: am.promedio || '-',
+            record_academico: am.record || am.obs || 'Sin notas',
+            cursos_ligeros: am.cant_dip || 0,
+            detalle_ligeros: am.programas || '-',
+            pep: am.pep || 'Ninguno',
+            certificado_emitido: am.certificados || '0',
+            alerta_desercion: !isEgresado && days > 30,
+            progs_aprobados: am.progs_aprobados || '0 / 0',
+            estado_culminacion: am.estado_culminacion || 'SIN NOTAS'
+          }
+        });
+      });
+    }
+    if (acadOnlyList.length > 0) {
+      window.ACADEMICO_SHEET_DATA = acadOnlyList;
     }
 
     window.GIANT_DATA = data;
