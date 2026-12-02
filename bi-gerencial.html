@@ -7852,11 +7852,16 @@ function renderAcademicCharts(activos, alerta, critico, egresados, skoolCount, q
     const dataSrc = (window.ACADEMICO_SHEET_DATA && window.ACADEMICO_SHEET_DATA.length > 0)
       ? window.ACADEMICO_SHEET_DATA
       : (window.GIANT_DATA || []);
-    let p0 = 0, p1 = 0, p23 = 0, p4plus = 0;
+    let p0 = 0, pIA = 0, p1 = 0, p23 = 0, p4plus = 0;
     
     dataSrc.forEach(s => {
       const n = parseInt((s.academico || {}).cant_dip || 0, 10);
-      if (n === 0) p0++;
+      const dipTxt = ((s.diplomado_comercial || '') + ' ' + ((s.academico || {}).programa || '')).toUpperCase();
+      const isIA = dipTxt.includes('CURSO IA') || dipTxt.includes('INTELIGENCIA ARTIFICIAL');
+      if (n === 0) {
+        if (isIA) pIA++;
+        else p0++;
+      }
       else if (n === 1) p1++;
       else if (n <= 3) p23++;
       else p4plus++;
@@ -7865,12 +7870,12 @@ function renderAcademicCharts(activos, alerta, critico, egresados, skoolCount, q
     acadCharts.escuelas = new Chart(ctx2, {
       type: 'bar',
       data: {
-        labels: ['Sin Matrícula (0)', '1 Programa', '2 - 3 Programas', '4+ Programas (Ilimitados)'],
+        labels: ['Curso IA (0 Dip.)', 'Sin Matrícula (0)', '1 Programa', '2 - 3 Programas', '4+ Programas (Ilimitados)'],
         datasets: [
           {
             label: 'Alumnos',
-            data: [p0, p1, p23, p4plus],
-            backgroundColor: ['#475569', '#06b6d4', '#3b82f6', '#8b5cf6'],
+            data: [pIA, p0, p1, p23, p4plus],
+            backgroundColor: ['#10b981', '#475569', '#06b6d4', '#3b82f6', '#8b5cf6'],
             borderRadius: 6
           }
         ]
