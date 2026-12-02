@@ -8276,32 +8276,31 @@ async function syncGoogleSheetsLive(isSilent = false) {
     if (!resV.ok) throw new Error('No se pudo descargar la hoja de Ventas');
     const csvV = await resV.text();
     
-    // 2. Fetch live Skool Curso IA
-    const urlSkool = 'https://docs.google.com/spreadsheets/d/1eH4Irfa152SA1n4CmV7Lov8e90-VilVwWpnmq-xAcEE/gviz/tq?tqx=out:csv&sheet=CURSO%20IA';
-    const resS = await fetch(urlSkool);
-    let skoolMap = {};
-    if (resS.ok) {
-      const csvS = await resS.text();
-      const sLines = parseCSVHelper(csvS);
-      if (sLines.length > 1) {
-        const sHead = sLines[0];
-        const dniCol = sHead.findIndex(h => h.includes('DNI'));
-        const ultCol = sHead.findIndex(h => h.includes('ULTIMO ACCESO'));
-        const avCol = sHead.findIndex(h => h.includes('PORCENTAJE'));
-        const tCol = sHead.findIndex(h => h.includes('TIEMPO'));
-        const estCol = sHead.findIndex(h => h.includes('ESTADO'));
-        const certCol = sHead.findIndex(h => h.includes('CERTIFICADO'));
-        
-        for (let i = 1; i < sLines.length; i++) {
-          const row = sLines[i];
-          const normDni = normalizeDniHelper(row[dniCol]);
+    // 2. Fetch live ONLY from EXCEL PAGOS -> hoja "ACADEMICO"
+    const urlAcademico = 'https://docs.google.com/spreadsheets/d/1AM_ZXHRl7e80TRby4dJTITNTz12x8B9IgiRLrNPX4pw/gviz/tq?tqx=out:csv&sheet=ACADEMICO';
+    const resA = await fetch(urlAcademico);
+    let acadMap = {};
+    if (resA.ok) {
+      const csvA = await resA.text();
+      const aLines = parseCSVHelper(csvA);
+      if (aLines.length > 1) {
+        for (let i = 1; i < aLines.length; i++) {
+          const row = aLines[i];
+          const normDni = normalizeDniHelper(row[1]); // Columna B: DNI
           if (normDni) {
-            skoolMap[normDni] = {
-              ultimo_acceso: (row[ultCol] || '').trim(),
-              avance: (row[avCol] || '').trim(),
-              tiempo: (row[tCol] || '').trim(),
-              estado: (row[estCol] || '').trim(),
-              cert: (row[certCol] || '').trim()
+            acadMap[normDni] = {
+              plan: (row[12] || '').trim(),             // M: PLAN / PAQUETE
+              cant_dip: (row[13] || '').trim(),         // N: CANT. DIPLOMADOS
+              programas: (row[14] || '').trim(),        // O: PROGRAMAS QUE LLEVA
+              plataforma: (row[15] || '').trim(),       // P: PLATAFORMA
+              ultimo_acceso: (row[16] || '').trim(),    // Q: ULTIMO ACCESO
+              estado: (row[17] || '').trim(),           // R: ESTADO ACADEMICO
+              avance: (row[18] || '').trim(),           // S: PORCENTAJE AVANCE
+              promedio: (row[19] || '').trim(),         // T: PROMEDIO GENERAL
+              record: (row[20] || '').trim(),           // U: RECORD POR PROGRAMA
+              certificados: (row[21] || '').trim(),     // V: CERTIFICADOS EMITIDOS
+              pep: (row[22] || '').trim(),              // W: CURSOS ADICIONALES (PEP)
+              obs: (row[23] || '').trim()               // X: OBSERVACIONES TUTORIA
             };
           }
         }
@@ -8372,27 +8371,33 @@ async function syncGoogleSheetsLive(isSilent = false) {
         addedCount++;
       }
 
-      if (skoolMap[normDni]) {
-        const sm = skoolMap[normDni];
-        const ult = sm.ultimo_acceso || 'Sin registro';
+      if (acadMap[normDni]) {
+        const am = acadMap[normDni];
+        const ult = am.ultimo_acceso || 'Sin registro';
         const days = calculateDaysHelper(ult);
+        const platUpper = (am.plataforma || '').toUpperCase();
+        const isSkool = platUpper.includes('SKOOL');
+        const estLower = (am.estado || '').toLowerCase();
+        const certUpper = (am.certificados || '').toUpperCase();
+        const isEgresado = estLower.includes('egresado') || estLower.includes('complet') || certUpper === 'SI';
+
         student.academico = {
-          fuente: 'SKOOL',
-          fuente_label: 'Skool Community',
-          programa: 'Curso Especializado IA de 0 a 100',
+          fuente: isSkool ? 'SKOOL' : 'Q10_CAMPUS',
+          fuente_label: am.plataforma || (isSkool ? 'Skool Community' : 'Campus Q10'),
+          programa: am.programas || student.diplomado_comercial || '-',
           ultimo_acceso: ult,
           dias_sin_ingresar: days,
-          semaforo: (sm.cert && sm.cert.toLowerCase().includes('si')) ? 'EGRESADO' : (days <= 7 ? 'ACTIVO' : (days <= 30 ? 'ALERTA' : 'CRITICO')),
-          avance: sm.avance || '0 %',
-          tiempo_plataforma: sm.tiempo || '0 min',
-          estado_academico: sm.estado || 'EN CURSO',
-          promedio: 'Certificado Aprobado',
-          record_academico: `Avance: ${sm.avance || '0 %'} • Tiempo: ${sm.tiempo || '0 min'}`,
-          cursos_ligeros: 1,
-          detalle_ligeros: 'Taller Práctico IA y Automatizaciones',
-          pep: 'Skool Community Member',
-          certificado_emitido: sm.cert ? 'SI' : 'PENDIENTE',
-          alerta_desercion: days > 30
+          semaforo: isEgresado ? 'EGRESADO' : (days <= 7 ? 'ACTIVO' : (days <= 30 ? 'ALERTA' : 'CRITICO')),
+          avance: am.avance || '0 %',
+          tiempo_plataforma: am.plan ? `Plan: ${am.plan} (${am.cant_dip || 1} dip.)` : (am.plataforma || 'Campus Virtual'),
+          estado_academico: am.estado || 'EN CURSO',
+          promedio: am.promedio || 'En Evaluación',
+          record_academico: am.record || am.obs || 'Sin observaciones aún',
+          cursos_ligeros: am.cant_dip || 1,
+          detalle_ligeros: am.programas || '-',
+          pep: am.pep || 'Ninguno',
+          certificado_emitido: am.certificados || 'PENDIENTE',
+          alerta_desercion: !isEgresado && days > 30
         };
       }
     }
