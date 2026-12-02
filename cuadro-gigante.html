@@ -7895,6 +7895,7 @@ function renderAcademicCharts(activos, alerta, critico, egresados, skoolCount, q
   }
 
   // Chart 3: Estado de Culminación (Columna Z)
+  const data = window.GIANT_DATA || [];
   const ctx3 = document.getElementById('chartAcadCulminacion');
   if (ctx3) {
     if (acadCharts.culminacion) acadCharts.culminacion.destroy();
