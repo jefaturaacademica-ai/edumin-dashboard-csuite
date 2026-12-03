@@ -2479,35 +2479,6 @@
           <button onclick="downloadAcademicReportCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-file-csv text-emerald-400"></i> Exportar Hoja CSV
           </button>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
     </div>
@@ -2677,74 +2648,6 @@
 
         <!-- 4 GRÁFICOS FINANCIERO-ACADÉMICOS -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-shield-halved text-rose-400"></i> Dinero Cobrado vs. Deuda según Conexión y Culminación
-              </h4>
-              <span class="text-[10px] text-rose-300 font-mono">Soles Reales (Col. K y AF)</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadDineroRiesgo"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-gift text-amber-400"></i> Mapa de Acción Comercial: Deudores, Incompletos y Upsell
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Campaña Navideña</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadUpsellNavidad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-bullhorn text-cyan-400"></i> Recaudado vs. Deuda por Canal de Origen (Col. F)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">Calidad Financiera por Canal</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadCanalAsesora"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-percent text-emerald-400"></i> Avance Académico Promedio (%) según Estado de Pago (Col. AD)
-              </h4>
-              <span class="text-[10px] text-emerald-300 font-mono">Pagos vs. Avance Real</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPagosAvance"></canvas></div>
-          </div>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
 
@@ -2827,35 +2730,6 @@
           <div class="relative h-56 w-full">
             <canvas id="chartAcadNotas"></canvas>
           </div>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
 
@@ -2908,35 +2782,6 @@
             <span id="recapSubUpsell" class="text-xs font-semibold text-emerald-300 font-mono">-- con 1 diplomado</span>
           </div>
           <p class="text-[11px] text-slate-300">Ya acabaron y pagaron al 100%. Cartera caliente para vender 2do diplomado o paquete Full/Ilimitado.</p>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
 
@@ -2996,35 +2841,6 @@
         <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800/80">
           <span id="recapTableFooterCount">Mostrando -- estudiantes</span>
           <span class="text-amber-300 font-mono text-[11px]">Datos 100% reales leídos de la hoja ACADEMICO</span>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
 
@@ -3088,35 +2904,6 @@
         <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800/80">
           <span id="acadTableCount">Mostrando -- estudiantes</span>
           <span class="text-cyan-400 font-mono text-[11px]">Sincronizado con Hoja ACADEMICO en tiempo real</span>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
     </div>
@@ -10121,35 +9908,6 @@ window.addEventListener('DOMContentLoaded', () => {
             <span id="expBadgeEstado" class="px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase bg-emerald-950 text-emerald-300 border border-emerald-500/40">-</span>
           </div>
           <div id="expStudentSub" class="text-xs text-slate-400 mt-0.5 font-mono">-</div>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
       <button onclick="closeStudent360()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer">
@@ -10207,35 +9965,6 @@ window.addEventListener('DOMContentLoaded', () => {
           <a id="expBtnCobranzaWs" href="#" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
             <i class="fa-brands fa-whatsapp text-sm"></i> Contactar por WhatsApp
           </a>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
 
@@ -10293,35 +10022,6 @@ window.addEventListener('DOMContentLoaded', () => {
           <a id="expBtnTutoriaWs" href="#" target="_blank" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
             <i class="fa-brands fa-whatsapp text-sm"></i> Enviar WhatsApp
           </a>
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
-              </h4>
-              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
-              </h4>
-              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
-            </div>
-            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
-          </div>
-
-          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h4 class="text-xs font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
-              </h4>
-              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
-            </div>
-            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
-          </div>
         </div>
       </div>
 
