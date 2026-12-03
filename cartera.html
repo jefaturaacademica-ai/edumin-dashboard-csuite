@@ -5090,6 +5090,12 @@ function applyBiFilters() {
     if (typeof updateAnaliticaView === 'function') {
       updateAnaliticaView(filtered);
     }
+    if (typeof renderCohortMatrixTable === 'function') {
+      renderCohortMatrixTable(filtered);
+    }
+    if (typeof renderCarteraTable === 'function') {
+      renderCarteraTable(filtered);
+    }
     if (typeof initAcademicSuite === 'function') {
       initAcademicSuite();
     }
