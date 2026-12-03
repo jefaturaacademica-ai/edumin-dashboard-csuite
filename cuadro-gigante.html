@@ -2483,29 +2483,96 @@
       </div>
     </div>
 
-    <!-- FILTROS COMBINADOS EN VIVO (PLAN + EDAD + ESTADO DE PAGO) -->
-    <div class="glass-card p-3.5 rounded-xl border border-cyan-500/30 bg-slate-900/80 flex flex-wrap items-center gap-3">
-      <span class="text-xs font-black text-cyan-300 flex items-center gap-1.5"><i class="fa-solid fa-filter"></i> Filtros Combinados:</span>
-      <select id="acadFilterPlan" onchange="initAcademicSuite()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-cyan-400">
-        <option value="ALL">Plan: Todos</option>
-        <option value="ILIMITADO">Plan: ILIMITADO</option>
-        <option value="FULL">Plan: FULL</option>
-        <option value="COMPLETO">Plan: COMPLETO</option>
-        <option value="CURSO DE IA">Plan: CURSO DE IA</option>
-      </select>
-      <select id="acadFilterEdad" onchange="initAcademicSuite()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-cyan-400">
-        <option value="ALL">Edad: Todas</option>
-        <option value="18-25">Jóvenes (18 - 25 años)</option>
-        <option value="26-35">Adultos Jóvenes (26 - 35 años)</option>
-        <option value="36-45">Adultos (36 - 45 años)</option>
-        <option value="46+">Mayores (46+ años)</option>
-      </select>
-      <select id="acadFilterPago" onchange="initAcademicSuite()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-cyan-400">
-        <option value="ALL">Pago: Todos</option>
-        <option value="COMPLETO">Pago Completo (0 Deuda)</option>
-        <option value="DEUDA">Con Deuda Activa</option>
-      </select>
-      <button onclick="resetAcadCombinedFilters()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 cursor-pointer">Limpiar</button>
+    <!-- SLICERS DINÁMICOS MULTI-SELECCIÓN (ESTILO POWER BI) -->
+    <div class="glass-card p-4 rounded-xl border border-cyan-500/30 bg-slate-900/90 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-cyan-400"></i>
+          <span class="text-xs font-black text-white uppercase tracking-wider">Slicers Dinámicos Multi-Selección (100% Cruzados)</span>
+          <span id="acadSlicerSummary" class="text-[11px] text-cyan-300 font-semibold ml-2">Mostrando todos los registros</span>
+        </div>
+        <button onclick="resetAcadCombinedFilters()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 cursor-pointer transition flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate-left"></i> Limpiar Todo
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- SLICER 1: MES DE INGRESO -->
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800 space-y-1.5">
+          <div class="text-[10px] font-bold uppercase text-slate-400 flex justify-between">
+            <span>📅 Mes de Ingreso</span>
+            <span class="text-cyan-400">Multi</span>
+          </div>
+          <div id="acadSlicerMeses" class="grid grid-cols-4 gap-1">
+            <button data-slicer="meses" data-val="Enero" onclick="toggleAcadSlicer('meses','Enero',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Ene</button>
+            <button data-slicer="meses" data-val="Febrero" onclick="toggleAcadSlicer('meses','Febrero',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Feb</button>
+            <button data-slicer="meses" data-val="Marzo" onclick="toggleAcadSlicer('meses','Marzo',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Mar</button>
+            <button data-slicer="meses" data-val="Abril" onclick="toggleAcadSlicer('meses','Abril',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Abr</button>
+            <button data-slicer="meses" data-val="Mayo" onclick="toggleAcadSlicer('meses','Mayo',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">May</button>
+            <button data-slicer="meses" data-val="Junio" onclick="toggleAcadSlicer('meses','Junio',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Jun</button>
+            <button data-slicer="meses" data-val="Julio" onclick="toggleAcadSlicer('meses','Julio',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Jul</button>
+            <button data-slicer="meses" data-val="Agosto" onclick="toggleAcadSlicer('meses','Agosto',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Ago</button>
+            <button data-slicer="meses" data-val="Septiembre" onclick="toggleAcadSlicer('meses','Septiembre',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Set</button>
+            <button data-slicer="meses" data-val="Octubre" onclick="toggleAcadSlicer('meses','Octubre',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Oct</button>
+            <button data-slicer="meses" data-val="Noviembre" onclick="toggleAcadSlicer('meses','Noviembre',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Nov</button>
+            <button data-slicer="meses" data-val="Diciembre" onclick="toggleAcadSlicer('meses','Diciembre',this)" class="acad-slicer-btn px-1.5 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">Dic</button>
+          </div>
+        </div>
+
+        <!-- SLICER 2: PLAN / PAQUETE -->
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800 space-y-1.5">
+          <div class="text-[10px] font-bold uppercase text-slate-400 flex justify-between">
+            <span>👑 Plan / Paquete</span>
+            <span class="text-cyan-400">Multi</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1">
+            <button data-slicer="planes" data-val="ILIMITADO" onclick="toggleAcadSlicer('planes','ILIMITADO',this)" class="acad-slicer-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">ILIMITADO</button>
+            <button data-slicer="planes" data-val="FULL" onclick="toggleAcadSlicer('planes','FULL',this)" class="acad-slicer-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">FULL</button>
+            <button data-slicer="planes" data-val="COMPLETO" onclick="toggleAcadSlicer('planes','COMPLETO',this)" class="acad-slicer-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">COMPLETO</button>
+            <button data-slicer="planes" data-val="CURSO DE IA" onclick="toggleAcadSlicer('planes','CURSO DE IA',this)" class="acad-slicer-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">CURSO IA</button>
+            <button data-slicer="planes" data-val="ESTÁNDAR" onclick="toggleAcadSlicer('planes','ESTÁNDAR',this)" class="acad-slicer-btn col-span-2 px-2 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">ESTÁNDAR / OTROS</button>
+          </div>
+        </div>
+
+        <!-- SLICER 3: RANGO DE EDAD -->
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800 space-y-1.5">
+          <div class="text-[10px] font-bold uppercase text-slate-400 flex justify-between">
+            <span>🎂 Rango de Edad</span>
+            <span class="text-cyan-400">Multi</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1">
+            <button data-slicer="edades" data-val="18-25" onclick="toggleAcadSlicer('edades','18-25',this)" class="acad-slicer-btn px-2 py-1.5 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">18 - 25</button>
+            <button data-slicer="edades" data-val="26-35" onclick="toggleAcadSlicer('edades','26-35',this)" class="acad-slicer-btn px-2 py-1.5 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">26 - 35</button>
+            <button data-slicer="edades" data-val="36-45" onclick="toggleAcadSlicer('edades','36-45',this)" class="acad-slicer-btn px-2 py-1.5 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">36 - 45</button>
+            <button data-slicer="edades" data-val="46+" onclick="toggleAcadSlicer('edades','46+',this)" class="acad-slicer-btn px-2 py-1.5 rounded text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">46+ años</button>
+          </div>
+        </div>
+
+        <!-- SLICER 4: ESTADO DE PAGO -->
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800 space-y-1.5">
+          <div class="text-[10px] font-bold uppercase text-slate-400 flex justify-between">
+            <span>💳 Estado de Pago</span>
+            <span class="text-cyan-400">Multi</span>
+          </div>
+          <div class="grid grid-cols-1 gap-1.5">
+            <button data-slicer="pagos" data-val="COMPLETO" onclick="toggleAcadSlicer('pagos','COMPLETO',this)" class="acad-slicer-btn px-2 py-2 rounded text-[11px] font-bold bg-slate-800/80 text-emerald-300 border border-slate-700 hover:border-emerald-500 transition cursor-pointer">✅ Pago Completo (0 Deuda)</button>
+            <button data-slicer="pagos" data-val="DEUDA" onclick="toggleAcadSlicer('pagos','DEUDA',this)" class="acad-slicer-btn px-2 py-2 rounded text-[11px] font-bold bg-slate-800/80 text-rose-300 border border-slate-700 hover:border-rose-500 transition cursor-pointer">⚠️ Con Deuda Activa</button>
+          </div>
+        </div>
+
+        <!-- SLICER 5: ESTADO ACADÉMICO -->
+        <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800 space-y-1.5">
+          <div class="text-[10px] font-bold uppercase text-slate-400 flex justify-between">
+            <span>🎓 Estado Académico</span>
+            <span class="text-cyan-400">Multi</span>
+          </div>
+          <div class="grid grid-cols-1 gap-1">
+            <button data-slicer="estados" data-val="CULMINADO" onclick="toggleAcadSlicer('estados','CULMINADO',this)" class="acad-slicer-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-indigo-300 border border-slate-700 hover:border-indigo-500 transition cursor-pointer">🏆 Egresado / Aprobado</button>
+            <button data-slicer="estados" data-val="ACTIVO" onclick="toggleAcadSlicer('estados','ACTIVO',this)" class="acad-slicer-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-cyan-300 border border-slate-700 hover:border-cyan-500 transition cursor-pointer">⚡ En Curso / Activo</button>
+            <button data-slicer="estados" data-val="DESERCION" onclick="toggleAcadSlicer('estados','DESERCION',this)" class="acad-slicer-btn px-2 py-1 rounded text-[11px] font-bold bg-slate-800/80 text-amber-300 border border-slate-700 hover:border-amber-500 transition cursor-pointer">🚨 Abandonó (&gt;30d)</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 5 KPI HERO CARDS ACADÉMICAS (100% REALES DESDE HOJA ACADEMICO) -->
@@ -2703,6 +2770,16 @@
               <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
             </div>
             <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-rose-500/30 space-y-2 lg:col-span-2 bg-slate-900/80">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-scale-balanced text-rose-400"></i> Cumplimiento Académico vs. Estado de Pago (Detector de Egresados con Deuda)
+              </h4>
+              <span class="text-[10px] text-rose-300 font-mono">¿Quiénes dieron todo pero aún deben?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPagoVsCulm"></canvas></div>
           </div>
         </div>
       </div>
@@ -8062,34 +8139,109 @@ function getRawAcademicData() {
   return (window.GIANT_DATA || []).filter(x => x.academico);
 }
 
+window.acadSlicers = {
+  meses: new Set(),
+  planes: new Set(),
+  edades: new Set(),
+  pagos: new Set(),
+  estados: new Set()
+};
+
+function toggleAcadSlicer(group, val, btnEl) {
+  const set = window.acadSlicers[group];
+  if (!set) return;
+  if (set.has(val)) {
+    set.delete(val);
+    if (btnEl) {
+      btnEl.classList.remove('bg-blue-600', 'text-white', 'border-blue-400', 'shadow-sm');
+      btnEl.classList.add('bg-slate-800/80', 'border-slate-700');
+    }
+  } else {
+    set.add(val);
+    if (btnEl) {
+      btnEl.classList.remove('bg-slate-800/80', 'border-slate-700');
+      btnEl.classList.add('bg-blue-600', 'text-white', 'border-blue-400', 'shadow-sm');
+    }
+  }
+  updateAcadSlicerSummary();
+  initAcademicSuite();
+}
+
+function updateAcadSlicerSummary() {
+  const el = document.getElementById('acadSlicerSummary');
+  if (!el) return;
+  const parts = [];
+  if (window.acadSlicers.meses.size > 0) parts.push(`Meses: ${[...window.acadSlicers.meses].map(m => m.slice(0,3)).join(', ')}`);
+  if (window.acadSlicers.planes.size > 0) parts.push(`Planes: ${[...window.acadSlicers.planes].join(', ')}`);
+  if (window.acadSlicers.edades.size > 0) parts.push(`Edad: ${[...window.acadSlicers.edades].join(', ')}`);
+  if (window.acadSlicers.pagos.size > 0) parts.push(`Pago: ${[...window.acadSlicers.pagos].join(', ')}`);
+  if (window.acadSlicers.estados.size > 0) parts.push(`Estado: ${[...window.acadSlicers.estados].join(', ')}`);
+  el.textContent = parts.length > 0 ? parts.join(' • ') : 'Mostrando todos los registros';
+}
+
 function resetAcadCombinedFilters() {
-  const p = document.getElementById('acadFilterPlan'); if (p) p.value = 'ALL';
-  const e = document.getElementById('acadFilterEdad'); if (e) e.value = 'ALL';
-  const g = document.getElementById('acadFilterPago'); if (g) g.value = 'ALL';
+  Object.values(window.acadSlicers).forEach(s => s.clear());
+  document.querySelectorAll('.acad-slicer-btn').forEach(btn => {
+    btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-400', 'shadow-sm');
+    btn.classList.add('bg-slate-800/80', 'border-slate-700');
+  });
+  updateAcadSlicerSummary();
   initAcademicSuite();
 }
 
 function getFilteredAcademicData() {
   const base = getRawAcademicData();
-  const fPlan = document.getElementById('acadFilterPlan')?.value || 'ALL';
-  const fEdad = document.getElementById('acadFilterEdad')?.value || 'ALL';
-  const fPago = document.getElementById('acadFilterPago')?.value || 'ALL';
+  const sl = window.acadSlicers;
 
   return base.filter(s => {
     const a = s.academico || {};
-    if (fPlan !== 'ALL' && !String(a.plan || '').toUpperCase().includes(fPlan)) return false;
-    if (fEdad !== 'ALL') {
+    // 1. Multi-select Meses (Académico)
+    if (sl.meses.size > 0) {
+      const m = s.mes_ingreso || '';
+      if (!sl.meses.has(m)) return false;
+    }
+    // 2. Multi-select Planes
+    if (sl.planes.size > 0) {
+      const planStr = String(a.plan || '').toUpperCase();
+      let matched = false;
+      for (const p of sl.planes) {
+        if (p === 'ESTÁNDAR') {
+          if (!planStr.includes('ILIMITADO') && !planStr.includes('FULL') && !planStr.includes('COMPLETO') && !planStr.includes('CURSO DE IA')) matched = true;
+        } else if (planStr.includes(p)) {
+          matched = true;
+        }
+      }
+      if (!matched) return false;
+    }
+    // 3. Multi-select Edades
+    if (sl.edades.size > 0) {
       const ed = parseInt(s.edad ?? a.edad ?? 0, 10);
       if (!ed || isNaN(ed)) return false;
-      if (fEdad === '18-25' && (ed < 18 || ed > 25)) return false;
-      if (fEdad === '26-35' && (ed < 26 || ed > 35)) return false;
-      if (fEdad === '36-45' && (ed < 36 || ed > 45)) return false;
-      if (fEdad === '46+' && ed < 46) return false;
+      let matched = false;
+      if (sl.edades.has('18-25') && ed >= 18 && ed <= 25) matched = true;
+      if (sl.edades.has('26-35') && ed >= 26 && ed <= 35) matched = true;
+      if (sl.edades.has('36-45') && ed >= 36 && ed <= 45) matched = true;
+      if (sl.edades.has('46+') && ed >= 46) matched = true;
+      if (!matched) return false;
     }
-    if (fPago !== 'ALL') {
+    // 4. Multi-select Estado de Pago
+    if (sl.pagos.size > 0) {
       const deu = Number(s.deuda_q10 ?? a.deuda_actual ?? 0);
-      if (fPago === 'COMPLETO' && deu > 0) return false;
-      if (fPago === 'DEUDA' && deu <= 0) return false;
+      let matched = false;
+      if (sl.pagos.has('COMPLETO') && deu <= 0) matched = true;
+      if (sl.pagos.has('DEUDA') && deu > 0) matched = true;
+      if (!matched) return false;
+    }
+    // 5. Multi-select Estado Académico
+    if (sl.estados.size > 0) {
+      const isCulm = Boolean(a.es_culminado);
+      const isDes = !isCulm && Boolean(a.alerta_desercion);
+      const isAct = !isCulm && !isDes;
+      let matched = false;
+      if (sl.estados.has('CULMINADO') && isCulm) matched = true;
+      if (sl.estados.has('ACTIVO') && isAct) matched = true;
+      if (sl.estados.has('DESERCION') && isDes) matched = true;
+      if (!matched) return false;
     }
     // Slicer Meses (solo si no están seleccionados los 12 meses)
     if (typeof biFilterMonths !== 'undefined' && biFilterMonths.size < 12) {
@@ -8577,6 +8729,44 @@ function renderAcademicCharts(data, activos, alerta, critico, egresados, deudaCo
         scales: {
           x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
           y: { ticks: { color: '#e2e8f0', font: { size: 10, weight: 'bold' } }, grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  // 9B. Cumplimiento Académico vs. Estado de Pago (Detector de Egresados con Deuda)
+  const c9b = document.getElementById('chartAcadPagoVsCulm');
+  if (c9b) {
+    destroyChart(c9b);
+    const matrix = {
+      'Egresados / Aprobados': { pagado: 0, deuda: 0 },
+      'En Curso / Activos':    { pagado: 0, deuda: 0 },
+      'Abandonaron (>30d)':    { pagado: 0, deuda: 0 }
+    };
+    data.forEach(s => {
+      const a = s.academico || {};
+      const deu = Number(s.deuda_q10 ?? a.deuda_actual ?? 0);
+      const key = a.es_culminado ? 'Egresados / Aprobados' : (a.alerta_desercion ? 'Abandonaron (>30d)' : 'En Curso / Activos');
+      if (deu <= 0) matrix[key].pagado++;
+      else matrix[key].deuda++;
+    });
+    const labels = Object.keys(matrix);
+    new Chart(c9b, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Pago Completo (0 Deuda)', data: labels.map(k => matrix[k].pagado), backgroundColor: '#10b981', borderRadius: 4 },
+          { label: 'Con Deuda Activa (>0)',   data: labels.map(k => matrix[k].deuda),  backgroundColor: '#f43f5e', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+        scales: {
+          x: { stacked: true, ticks: { color: '#e2e8f0', font: { weight: 'bold', size: 11 } }, grid: { display: false } },
+          y: { stacked: true, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
         }
       }
     });
