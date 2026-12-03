@@ -388,7 +388,6 @@
     <button id="btnModoAcademico" onclick="switchMasterMode('ACADEMICO')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-xs font-black transition-all duration-300 flex items-center justify-center gap-2.5 text-slate-400 hover:text-white hover:bg-slate-900/70 border border-transparent cursor-pointer">
       <i class="fa-solid fa-graduation-cap text-cyan-400 text-sm"></i>
       <span>MÓDULO ACADÉMICO &amp; RECAPTACIÓN</span>
-      <span id="badgeAcadSheetCount" class="px-2 py-0.5 text-[10px] bg-cyan-950/70 rounded-full border border-cyan-400/40 text-cyan-300 font-mono">Q10 Sheets</span>
     </button>
   </div>
 
@@ -415,12 +414,10 @@
   <a href="/academico-recaptacion" id="btnAcadSubRecaptacion" onclick="switchAcademicSubTab('recaptacion', true, event)" class="px-4 py-2 rounded-lg tab-inactive transition flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 border border-transparent cursor-pointer">
     <i class="fa-solid fa-bullseye text-amber-400"></i>
     <span>Recaptación, Deudores &amp; Campaña Navideña</span>
-    <span id="navBadgeRecaptacion" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40">--</span>
   </a>
   <a href="/academico-padron" id="btnAcadSubPadron" onclick="switchAcademicSubTab('padron', true, event)" class="px-4 py-2 rounded-lg tab-inactive transition flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 border border-transparent cursor-pointer">
     <i class="fa-solid fa-table-list text-emerald-400"></i>
     <span>Padrón Integral (Hoja ACADEMICO)</span>
-    <span id="navBadgePadron" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-cyan-300 border border-slate-700">--</span>
   </a>
 </nav>
 
@@ -3212,7 +3209,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
     function parseAllPaymentsFromGiant() {
       const list = [];
       (window.GIANT_DATA || []).forEach(s => {
-        const isContado = (Number(s.financiamiento_q10 || 0) === 0 && Number(s.deuda_q10 || 0) === 0 && Number(s.c2 || 0) === 0);
+        const isContado = (Number(s.financiamiento_q10 || 0) === 0 && Number(s.deuda_q10 || 0) === 0);
         const raw = (s.fechas_cada_pago_q10 || '').trim();
         if (!raw) return;
         const parts = raw.split('|').map(x => x.trim()).filter(Boolean);
@@ -3939,7 +3936,8 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
     // Export CSV
     function exportGiantTableCSV() {
       let csv = 'Nro,DNI,Estudiante,Diplomado,Promesa_Pactada,1ra_Cuota,Financiamiento_Q10,Total_Pagado_Q10,Deuda_Q10,Pagare_Q10,Fechas_Pagos_Q10,Pactado_Admin,Pagado_Admin,Deuda_Admin,Comprobante_Admin,Diff_Pagado,Diagnostico\n';
-      GIANT_DATA.forEach(r => {
+      const src = window.CURRENT_FILTERED_DATA || GIANT_DATA;
+      src.forEach(r => {
         const row = [
           r.idx,
           `"${r.dni || ''}"`,
@@ -4544,7 +4542,8 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
         stats[m] = { count: 0, pactado: 0, pagado: 0, c1: 0, c2_4: 0, deuda: 0 };
       });
 
-      GIANT_DATA.forEach(r => {
+      const src = window.CURRENT_FILTERED_DATA || GIANT_DATA;
+      src.forEach(r => {
         let m = r.mes_ingreso;
         if (m === 'Setiembre') m = 'Septiembre';
         if (stats[m]) {
@@ -5333,6 +5332,9 @@ function applyBiFilters() {
     if (typeof renderCarteraTable === 'function') {
       renderCarteraTable(filtered);
     }
+    if (typeof initFlujoChart === 'function') {
+      initFlujoChart();
+    }
     if (typeof initAcademicSuite === 'function') {
       initAcademicSuite();
     }
@@ -5945,7 +5947,8 @@ function drilldownToCuadroGiganteFromBi() {
         stats[m] = { count: 0, pactado: 0, pagado: 0, c1: 0, c2: 0, c3: 0, c4: 0, deuda: 0 };
       });
 
-      GIANT_DATA.forEach(r => {
+      const src = window.CURRENT_FILTERED_DATA || GIANT_DATA;
+      src.forEach(r => {
         let m = r.mes_ingreso;
         if (m === 'Setiembre') m = 'Septiembre';
         if (stats[m]) {
