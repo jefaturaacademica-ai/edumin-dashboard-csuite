@@ -388,7 +388,6 @@
     <button id="btnModoAcademico" onclick="switchMasterMode('ACADEMICO')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-xs font-black transition-all duration-300 flex items-center justify-center gap-2.5 text-slate-400 hover:text-white hover:bg-slate-900/70 border border-transparent cursor-pointer">
       <i class="fa-solid fa-graduation-cap text-cyan-400 text-sm"></i>
       <span>MÓDULO ACADÉMICO &amp; RECAPTACIÓN</span>
-      <span id="badgeAcadSheetCount" class="px-2 py-0.5 text-[10px] bg-cyan-950/70 rounded-full border border-cyan-400/40 text-cyan-300 font-mono">Q10 Sheets</span>
     </button>
   </div>
 
@@ -415,12 +414,10 @@
   <a href="/academico-recaptacion" id="btnAcadSubRecaptacion" onclick="switchAcademicSubTab('recaptacion', true, event)" class="px-4 py-2 rounded-lg tab-inactive transition flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 border border-transparent cursor-pointer">
     <i class="fa-solid fa-bullseye text-amber-400"></i>
     <span>Recaptación, Deudores &amp; Campaña Navideña</span>
-    <span id="navBadgeRecaptacion" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40">--</span>
   </a>
   <a href="/academico-padron" id="btnAcadSubPadron" onclick="switchAcademicSubTab('padron', true, event)" class="px-4 py-2 rounded-lg tab-inactive transition flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 border border-transparent cursor-pointer">
     <i class="fa-solid fa-table-list text-emerald-400"></i>
     <span>Padrón Integral (Hoja ACADEMICO)</span>
-    <span id="navBadgePadron" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-cyan-300 border border-slate-700">--</span>
   </a>
 </nav>
 
@@ -438,9 +435,6 @@
       </a>
       <a href="/cohortes" id="btnTabCohorte" onclick="switchMainTab('cohorte', true, event)" class="px-3.5 py-2 rounded-lg tab-inactive transition flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 border border-transparent cursor-pointer">
         <i class="fa-solid fa-users-viewfinder text-slate-400"></i> <span>Cohortes 2026</span>
-      </a>
-      <a href="/flujo-pagos" id="btnTabFlujoPagos" onclick="switchMainTab('flujopagos', true, event)" class="px-3.5 py-2 rounded-lg tab-inactive transition flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 border border-transparent cursor-pointer" title="Auditoría de Pagos por Rango de Fechas (Contado, C1, C2, C3, C4)">
-        <i class="fa-solid fa-calendar-check text-emerald-400"></i> <span>Pagos por Fecha</span>
       </a>
       <a href="/promesa-recaudo" id="btnTabFlujo" onclick="switchMainTab('flujo', true, event)" class="px-3.5 py-2 rounded-lg tab-inactive transition flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 border border-transparent cursor-pointer" title="Promesa Comercial vs Recaudo de Ingreso & Cuotas">
         <i class="fa-solid fa-scale-balanced text-slate-400"></i> <span>Promesa vs Recaudo Real</span>
@@ -2485,6 +2479,26 @@
           <button onclick="downloadAcademicReportCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-file-csv text-emerald-400"></i> Exportar Hoja CSV
           </button>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -2496,6 +2510,31 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- FILTROS COMBINADOS EN VIVO (PLAN + EDAD + ESTADO DE PAGO) -->
+    <div class="glass-card p-3.5 rounded-xl border border-cyan-500/30 bg-slate-900/80 flex flex-wrap items-center gap-3">
+      <span class="text-xs font-black text-cyan-300 flex items-center gap-1.5"><i class="fa-solid fa-filter"></i> Filtros Combinados:</span>
+      <select id="acadFilterPlan" onchange="initAcademicSuite()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-cyan-400">
+        <option value="ALL">Plan: Todos</option>
+        <option value="ILIMITADO">Plan: ILIMITADO</option>
+        <option value="FULL">Plan: FULL</option>
+        <option value="COMPLETO">Plan: COMPLETO</option>
+        <option value="CURSO DE IA">Plan: CURSO DE IA</option>
+      </select>
+      <select id="acadFilterEdad" onchange="initAcademicSuite()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-cyan-400">
+        <option value="ALL">Edad: Todas</option>
+        <option value="18-25">Jóvenes (18 - 25 años)</option>
+        <option value="26-35">Adultos Jóvenes (26 - 35 años)</option>
+        <option value="36-45">Adultos (36 - 45 años)</option>
+        <option value="46+">Mayores (46+ años)</option>
+      </select>
+      <select id="acadFilterPago" onchange="initAcademicSuite()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold focus:outline-none focus:border-cyan-400">
+        <option value="ALL">Pago: Todos</option>
+        <option value="COMPLETO">Pago Completo (0 Deuda)</option>
+        <option value="DEUDA">Con Deuda Activa</option>
+      </select>
+      <button onclick="resetAcadCombinedFilters()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 cursor-pointer">Limpiar</button>
     </div>
 
     <!-- 5 KPI HERO CARDS ACADÉMICAS (100% REALES DESDE HOJA ACADEMICO) -->
@@ -2677,6 +2716,26 @@
             </div>
             <div class="relative h-56 w-full"><canvas id="chartAcadPagosAvance"></canvas></div>
           </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -2713,6 +2772,26 @@
           <div class="relative h-56 w-full">
             <canvas id="chartAcadEscuelas"></canvas>
           </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -2748,6 +2827,26 @@
           <div class="relative h-56 w-full">
             <canvas id="chartAcadNotas"></canvas>
           </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -2809,6 +2908,26 @@
             <span id="recapSubUpsell" class="text-xs font-semibold text-emerald-300 font-mono">-- con 1 diplomado</span>
           </div>
           <p class="text-[11px] text-slate-300">Ya acabaron y pagaron al 100%. Cartera caliente para vender 2do diplomado o paquete Full/Ilimitado.</p>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -2877,6 +2996,26 @@
         <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800/80">
           <span id="recapTableFooterCount">Mostrando -- estudiantes</span>
           <span class="text-amber-300 font-mono text-[11px]">Datos 100% reales leídos de la hoja ACADEMICO</span>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -2949,6 +3088,26 @@
         <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800/80">
           <span id="acadTableCount">Mostrando -- estudiantes</span>
           <span class="text-cyan-400 font-mono text-[11px]">Sincronizado con Hoja ACADEMICO en tiempo real</span>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -3085,7 +3244,6 @@
       'flujo': '/promesa-recaudo',
       'powerbi': '/power-bi',
       'analitica': '/analitica-avanzada',
-      'flujopagos': '/flujo-pagos',
       'academico': '/academico'
     };
 
@@ -3212,7 +3370,7 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
     function parseAllPaymentsFromGiant() {
       const list = [];
       (window.GIANT_DATA || []).forEach(s => {
-        const isContado = (Number(s.financiamiento_q10 || 0) === 0 && Number(s.deuda_q10 || 0) === 0 && Number(s.c2 || 0) === 0);
+        const isContado = (Number(s.financiamiento_q10 || 0) === 0 && Number(s.deuda_q10 || 0) === 0);
         const raw = (s.fechas_cada_pago_q10 || '').trim();
         if (!raw) return;
         const parts = raw.split('|').map(x => x.trim()).filter(Boolean);
@@ -8117,10 +8275,35 @@ function getRawAcademicData() {
   return (window.GIANT_DATA || []).filter(x => x.academico);
 }
 
+function resetAcadCombinedFilters() {
+  const p = document.getElementById('acadFilterPlan'); if (p) p.value = 'ALL';
+  const e = document.getElementById('acadFilterEdad'); if (e) e.value = 'ALL';
+  const g = document.getElementById('acadFilterPago'); if (g) g.value = 'ALL';
+  initAcademicSuite();
+}
+
 function getFilteredAcademicData() {
   const base = getRawAcademicData();
+  const fPlan = document.getElementById('acadFilterPlan')?.value || 'ALL';
+  const fEdad = document.getElementById('acadFilterEdad')?.value || 'ALL';
+  const fPago = document.getElementById('acadFilterPago')?.value || 'ALL';
+
   return base.filter(s => {
     const a = s.academico || {};
+    if (fPlan !== 'ALL' && !String(a.plan || '').toUpperCase().includes(fPlan)) return false;
+    if (fEdad !== 'ALL') {
+      const ed = parseInt(s.edad ?? a.edad ?? 0, 10);
+      if (!ed || isNaN(ed)) return false;
+      if (fEdad === '18-25' && (ed < 18 || ed > 25)) return false;
+      if (fEdad === '26-35' && (ed < 26 || ed > 35)) return false;
+      if (fEdad === '36-45' && (ed < 36 || ed > 45)) return false;
+      if (fEdad === '46+' && ed < 46) return false;
+    }
+    if (fPago !== 'ALL') {
+      const deu = Number(s.deuda_q10 ?? a.deuda_actual ?? 0);
+      if (fPago === 'COMPLETO' && deu > 0) return false;
+      if (fPago === 'DEUDA' && deu <= 0) return false;
+    }
     // Slicer Meses (solo si no están seleccionados los 12 meses)
     if (typeof biFilterMonths !== 'undefined' && biFilterMonths.size < 12) {
       const m = s.mes_ingreso || '';
@@ -8608,6 +8791,77 @@ function renderAcademicCharts(data, activos, alerta, critico, egresados, deudaCo
           x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
           y: { ticks: { color: '#e2e8f0', font: { size: 10, weight: 'bold' } }, grid: { display: false } }
         }
+      }
+    });
+  }
+
+  // 10. Deserción y Culminación por Rango de Edad (Col. AG)
+  const c10 = document.getElementById('chartAcadEdad');
+  if (c10) {
+    destroyChart(c10);
+    const ageBuckets = {
+      '18-25': { term: 0, act: 0, aban: 0 },
+      '26-35': { term: 0, act: 0, aban: 0 },
+      '36-45': { term: 0, act: 0, aban: 0 },
+      '46+':   { term: 0, act: 0, aban: 0 }
+    };
+    data.forEach(s => {
+      const a = s.academico || {};
+      const ed = parseInt(s.edad ?? a.edad ?? 0, 10);
+      if (!ed || isNaN(ed)) return;
+      const bk = ed <= 25 ? '18-25' : (ed <= 35 ? '26-35' : (ed <= 45 ? '36-45' : '46+'));
+      if (a.es_culminado || a.semaforo === 'EGRESADO') ageBuckets[bk].term++;
+      else if (a.semaforo === 'CRITICO') ageBuckets[bk].aban++;
+      else ageBuckets[bk].act++;
+    });
+    const labelsAge = Object.keys(ageBuckets);
+    new Chart(c10, {
+      type: 'bar',
+      data: {
+        labels: labelsAge.map(k => k + ' años'),
+        datasets: [
+          { label: 'Terminaron', data: labelsAge.map(k => ageBuckets[k].term), backgroundColor: '#10b981', borderRadius: 4 },
+          { label: 'Activos/Alerta', data: labelsAge.map(k => ageBuckets[k].act), backgroundColor: '#3b82f6', borderRadius: 4 },
+          { label: 'Abandonaron (>30d)', data: labelsAge.map(k => ageBuckets[k].aban), backgroundColor: '#f43f5e', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } },
+        scales: { x: { stacked: true, ticks: { color: '#cbd5e1' }, grid: { display: false } }, y: { stacked: true, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } } }
+      }
+    });
+  }
+
+  // 11. Terminaron vs Abandonaron por Plan (ILIMITADO / FULL / COMPLETO / CURSO DE IA)
+  const c11 = document.getElementById('chartAcadPlanes');
+  if (c11) {
+    destroyChart(c11);
+    const planMap = {};
+    data.forEach(s => {
+      const a = s.academico || {};
+      const pl = String(a.plan || 'OTROS').toUpperCase().trim() || 'OTROS';
+      if (!planMap[pl]) planMap[pl] = { term: 0, act: 0, aban: 0, tot: 0 };
+      planMap[pl].tot++;
+      if (a.es_culminado || a.semaforo === 'EGRESADO') planMap[pl].term++;
+      else if (a.semaforo === 'CRITICO') planMap[pl].aban++;
+      else planMap[pl].act++;
+    });
+    const topPlans = Object.entries(planMap).sort((a, b) => b[1].tot - a[1].tot).slice(0, 5);
+    new Chart(c11, {
+      type: 'bar',
+      data: {
+        labels: topPlans.map(x => `${x[0]} (${x[1].tot})`),
+        datasets: [
+          { label: 'Terminaron', data: topPlans.map(x => x[1].term), backgroundColor: '#10b981', borderRadius: 4 },
+          { label: 'En Curso/Alerta', data: topPlans.map(x => x[1].act), backgroundColor: '#f59e0b', borderRadius: 4 },
+          { label: 'Abandonaron (>30d)', data: topPlans.map(x => x[1].aban), backgroundColor: '#f43f5e', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } },
+        scales: { x: { stacked: true, ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } }, y: { stacked: true, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } } }
       }
     });
   }
@@ -9439,7 +9693,9 @@ async function syncGoogleSheetsLive(isSilent = true) {
         const sit = (r[30] || '').trim();
         const culmU = culm.toUpperCase();
         const sitU = sit.toUpperCase();
-        const isCulm = (culmU.includes('APROBADO COMPLETO') || sitU.includes('COMPLET') || sitU.includes('EGRESADO')) && !sitU.includes('DEVOL');
+        const colAH = parseInt(String(r[33] || '0').replace(',', '.'), 10) || 0;
+        const isCulm = (culmU.includes('APROBADO COMPLETO') || sitU.includes('COMPLET') || sitU.includes('EGRESADO') || colAH > 1) && !sitU.includes('DEVOL');
+        const edadVal = parseInt(String(r[32] || '').trim(), 10) || null;
 
         let sem = 'CRITICO';
         if (isCulm) sem = 'EGRESADO';
@@ -9503,6 +9759,7 @@ async function syncGoogleSheetsLive(isSilent = true) {
           situacion: sit,
           es_curso_ia: esIA,
           es_culminado: isCulm,
+          edad: edadVal,
           semaforo: sem,
           alerta_desercion: (!isCulm) && (!sitU.includes('DEVOL')) && (days === null || days > 15) && (mDeudaAct > 0 || days === null || days > 30),
           fuente: esIA ? 'CURSO_IA' : 'Q10_CAMPUS',
@@ -9559,6 +9816,7 @@ async function syncGoogleSheetsLive(isSilent = true) {
           deuda_q10: a.deuda_actual,
           pagos_estado: a.pagos_estado || 'SIN DATO',
           situacion: a.situacion,
+          edad: a.edad,
           pagare_q10: fm ? fm.pagare_q10 : 'Sin Pagaré',
           recibo_q10: fm ? fm.recibo_q10 : '-',
           c1: fm ? fm.c1 : a.monto_pagado,
@@ -9712,8 +9970,7 @@ function routeFromPathname(updateHistory = false) {
     '/cohortes': 'cohorte',
     '/cartera': 'cuadrogigante',
     '/promesa-recaudo': 'flujo',
-    '/analitica-avanzada': 'analitica',
-    '/flujo-pagos': 'flujopagos'
+    '/analitica-avanzada': 'analitica'
   };
 
   const targetFinTab = finRouteMap[cleanPath] || 'powerbi';
@@ -9864,6 +10121,26 @@ window.addEventListener('DOMContentLoaded', () => {
             <span id="expBadgeEstado" class="px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase bg-emerald-950 text-emerald-300 border border-emerald-500/40">-</span>
           </div>
           <div id="expStudentSub" class="text-xs text-slate-400 mt-0.5 font-mono">-</div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -9930,6 +10207,26 @@ window.addEventListener('DOMContentLoaded', () => {
           <a id="expBtnCobranzaWs" href="#" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
             <i class="fa-brands fa-whatsapp text-sm"></i> Contactar por WhatsApp
           </a>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
@@ -9996,6 +10293,26 @@ window.addEventListener('DOMContentLoaded', () => {
           <a id="expBtnTutoriaWs" href="#" target="_blank" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
             <i class="fa-brands fa-whatsapp text-sm"></i> Enviar WhatsApp
           </a>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-clock text-cyan-400"></i> Deserción y Culminación por Rango de Edad (Col. AG)
+              </h4>
+              <span class="text-[10px] text-cyan-300 font-mono">¿Qué edad deserta más?</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadEdad"></canvas></div>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400"></i> Terminaron vs. Abandonaron por Plan (Ilimitado / Full / Completo)
+              </h4>
+              <span class="text-[10px] text-amber-300 font-mono">Rendimiento por Paquete</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="chartAcadPlanes"></canvas></div>
+          </div>
+
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h4 class="text-xs font-bold text-white flex items-center gap-2">
