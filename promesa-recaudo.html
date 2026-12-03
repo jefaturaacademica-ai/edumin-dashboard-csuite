@@ -3939,7 +3939,8 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
     // Export CSV
     function exportGiantTableCSV() {
       let csv = 'Nro,DNI,Estudiante,Diplomado,Promesa_Pactada,1ra_Cuota,Financiamiento_Q10,Total_Pagado_Q10,Deuda_Q10,Pagare_Q10,Fechas_Pagos_Q10,Pactado_Admin,Pagado_Admin,Deuda_Admin,Comprobante_Admin,Diff_Pagado,Diagnostico\n';
-      GIANT_DATA.forEach(r => {
+      const src = window.CURRENT_FILTERED_DATA || GIANT_DATA;
+      src.forEach(r => {
         const row = [
           r.idx,
           `"${r.dni || ''}"`,
@@ -4544,7 +4545,8 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
         stats[m] = { count: 0, pactado: 0, pagado: 0, c1: 0, c2_4: 0, deuda: 0 };
       });
 
-      GIANT_DATA.forEach(r => {
+      const src = window.CURRENT_FILTERED_DATA || GIANT_DATA;
+      src.forEach(r => {
         let m = r.mes_ingreso;
         if (m === 'Setiembre') m = 'Septiembre';
         if (stats[m]) {
@@ -5333,6 +5335,9 @@ function applyBiFilters() {
     if (typeof renderCarteraTable === 'function') {
       renderCarteraTable(filtered);
     }
+    if (typeof initFlujoChart === 'function') {
+      initFlujoChart();
+    }
     if (typeof initAcademicSuite === 'function') {
       initAcademicSuite();
     }
@@ -5945,7 +5950,8 @@ function drilldownToCuadroGiganteFromBi() {
         stats[m] = { count: 0, pactado: 0, pagado: 0, c1: 0, c2: 0, c3: 0, c4: 0, deuda: 0 };
       });
 
-      GIANT_DATA.forEach(r => {
+      const src = window.CURRENT_FILTERED_DATA || GIANT_DATA;
+      src.forEach(r => {
         let m = r.mes_ingreso;
         if (m === 'Setiembre') m = 'Septiembre';
         if (stats[m]) {
