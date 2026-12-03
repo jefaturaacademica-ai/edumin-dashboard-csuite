@@ -2847,6 +2847,86 @@
       </div>
     </div>
 
+    <!-- SECCIÓN FINANCIERO-ACADÉMICA & CAMPAÑA NAVIDEÑA (EN VIVO DESDE GOOGLE SHEETS) -->
+    <div class="glass-card p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-amber-950/20 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-sm font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-sack-dollar text-amber-400"></i> Inteligencia Financiero-Académica &amp; Campaña Navideña
+          </h3>
+          <p class="text-[11px] text-slate-400">Cruce en vivo de la hoja <span class="text-cyan-300 font-mono">ACADEMICO</span>: dinero en riesgo, cartera lista para upsell navideño y rendimiento por canal.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold uppercase tracking-wider">🎄 Campaña Navideña</span>
+      </div>
+
+      <!-- KPIs FINANCIERO-ACADÉMICOS -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-3 rounded-xl bg-slate-950/70 border border-emerald-500/30">
+          <div class="text-[10px] text-slate-400 font-bold uppercase">🎯 Listos para Upsell Navidad</div>
+          <div id="kpiAcadUpsellCount" class="text-xl font-black text-emerald-400 mt-0.5">--</div>
+          <div class="text-[10px] text-emerald-300/80">Aprobados, 0 deuda, 1 dip.</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/70 border border-amber-500/30">
+          <div class="text-[10px] text-slate-400 font-bold uppercase">🎄 Potencial Upsell (Est. S/ 450)</div>
+          <div id="kpiAcadUpsellMoney" class="text-xl font-black text-amber-400 mt-0.5">S/ --</div>
+          <div class="text-[10px] text-amber-300/80">Meta campaña navideña</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/70 border border-rose-500/30">
+          <div class="text-[10px] text-slate-400 font-bold uppercase">🚨 Dinero en Riesgo (&gt;30d / Sin Ingreso)</div>
+          <div id="kpiAcadDineroRiesgo" class="text-xl font-black text-rose-400 mt-0.5">S/ --</div>
+          <div class="text-[10px] text-rose-300/80">Cobrado en alumnos inactivos</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/70 border border-cyan-500/30">
+          <div class="text-[10px] text-slate-400 font-bold uppercase">💳 Deuda Activa en Campus</div>
+          <div id="kpiAcadDeudaTotal" class="text-xl font-black text-cyan-400 mt-0.5">S/ --</div>
+          <div id="kpiAcadDeudaCount" class="text-[10px] text-cyan-300/80">-- alumnos con saldo</div>
+        </div>
+      </div>
+
+      <!-- 4 GRÁFICOS FINANCIERO-ACADÉMICOS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h4 class="text-xs font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-rose-400"></i> Dinero Cobrado vs. Deuda por Semáforo
+            </h4>
+            <span class="text-[10px] text-rose-300 font-mono">S/ en Riesgo</span>
+          </div>
+          <div class="relative h-56 w-full"><canvas id="chartAcadDineroRiesgo"></canvas></div>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h4 class="text-xs font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-gift text-amber-400"></i> Segmentación Campaña Navideña (Upsell)
+            </h4>
+            <span class="text-[10px] text-amber-300 font-mono">Cartera Caliente</span>
+          </div>
+          <div class="relative h-56 w-full"><canvas id="chartAcadUpsellNavidad"></canvas></div>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h4 class="text-xs font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-bullhorn text-cyan-400"></i> Ingresos vs. Deuda por Canal (Origen)
+            </h4>
+            <span class="text-[10px] text-cyan-300 font-mono">Calidad de Canal</span>
+          </div>
+          <div class="relative h-56 w-full"><canvas id="chartAcadCanalAsesora"></canvas></div>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h4 class="text-xs font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-percent text-emerald-400"></i> Avance Académico (%) según Estado de Pago
+            </h4>
+            <span class="text-[10px] text-emerald-300 font-mono">Pagos vs. Avance</span>
+          </div>
+          <div class="relative h-56 w-full"><canvas id="chartAcadPagosAvance"></canvas></div>
+        </div>
+      </div>
+    </div>
+
     <!-- TABLA DE ACCIÓN ACADÉMICA Y CONTROL DE TUTORÍA -->
     <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
@@ -7967,6 +8047,154 @@ function renderAcademicCharts(activos, alerta, critico, egresados, skoolCount, q
       }
     });
   }
+
+  renderFinancialAcademicCharts(data);
+}
+
+function renderFinancialAcademicCharts(data) {
+  const num = v => parseFloat(String(v || '0').replace(/[^0-9.]/g, '')) || 0;
+  const pct = v => parseFloat(String(v || '0').replace(/[^0-9.]/g, '')) || 0;
+
+  let upsellListos = 0, riesgoDinero = 0, deudaTotal = 0, deudaCount = 0;
+  const semPagado = { ACTIVO: 0, ALERTA: 0, CRITICO: 0, EGRESADO: 0 };
+  const semDeuda  = { ACTIVO: 0, ALERTA: 0, CRITICO: 0, EGRESADO: 0 };
+
+  let segUpsell = 0, segMulti = 0, segProgreso = 0, segRiesgo = 0;
+  const canalMap = {};
+  const pagoAvanceMap = {};
+
+  data.forEach(s => {
+    const a = s.academico || {};
+    const pagado = num(s.pagado_q10 || s.pagado_comercial);
+    const deuda = num(s.deuda_q10);
+    const sem = a.semaforo || 'CRITICO';
+    const estCulm = (a.estado_culminacion || '').toUpperCase();
+    const cantDip = parseInt(a.cant_dip || 1, 10) || 1;
+    const av = pct(a.avance);
+    const origen = (s.origen || 'OTROS').toUpperCase().trim() || 'OTROS';
+    const pagoEst = (s.pagos_estado || 'SIN DATO').toUpperCase().trim() || 'SIN DATO';
+
+    if (semPagado[sem] !== undefined) {
+      semPagado[sem] += pagado;
+      semDeuda[sem] += deuda;
+    }
+    if (sem === 'CRITICO') riesgoDinero += pagado;
+    if (deuda > 0) { deudaTotal += deuda; deudaCount++; }
+
+    if (estCulm.includes('APROBADO COMPLETO') && deuda === 0 && cantDip === 1) {
+      upsellListos++;
+      segUpsell++;
+    } else if (cantDip > 1) {
+      segMulti++;
+    } else if (sem === 'CRITICO') {
+      segRiesgo++;
+    } else {
+      segProgreso++;
+    }
+
+    if (!canalMap[origen]) canalMap[origen] = { pagado: 0, deuda: 0 };
+    canalMap[origen].pagado += pagado;
+    canalMap[origen].deuda += deuda;
+
+    if (!pagoAvanceMap[pagoEst]) pagoAvanceMap[pagoEst] = { sum: 0, count: 0 };
+    pagoAvanceMap[pagoEst].sum += av;
+    pagoAvanceMap[pagoEst].count++;
+  });
+
+  const elUp = document.getElementById('kpiAcadUpsellCount');
+  const elUpM = document.getElementById('kpiAcadUpsellMoney');
+  const elRiesgo = document.getElementById('kpiAcadDineroRiesgo');
+  const elDeuda = document.getElementById('kpiAcadDeudaTotal');
+  const elDeudaC = document.getElementById('kpiAcadDeudaCount');
+  if (elUp) elUp.textContent = upsellListos;
+  if (elUpM) elUpM.textContent = 'S/ ' + (upsellListos * 450).toLocaleString('es-PE');
+  if (elRiesgo) elRiesgo.textContent = 'S/ ' + Math.round(riesgoDinero).toLocaleString('es-PE');
+  if (elDeuda) elDeuda.textContent = 'S/ ' + Math.round(deudaTotal).toLocaleString('es-PE');
+  if (elDeudaC) elDeudaC.textContent = `${deudaCount} alumnos con saldo`;
+
+  const destroyIf = id => {
+    const existing = Chart.getChart(id);
+    if (existing) existing.destroy();
+  };
+
+  // 1. Dinero Cobrado vs Deuda por Semáforo
+  const c1 = document.getElementById('chartAcadDineroRiesgo');
+  if (c1) {
+    destroyIf(c1);
+    new Chart(c1.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['Activos (<7d)', 'Alerta (8-30d)', 'Críticos (>30d)', 'Egresados'],
+        datasets: [
+          { label: 'Cobrado (S/)', data: [semPagado.ACTIVO, semPagado.ALERTA, semPagado.CRITICO, semPagado.EGRESADO], backgroundColor: 'rgba(16,185,129,0.75)', borderRadius: 4 },
+          { label: 'Deuda (S/)', data: [semDeuda.ACTIVO, semDeuda.ALERTA, semDeuda.CRITICO, semDeuda.EGRESADO], backgroundColor: 'rgba(244,63,94,0.75)', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } },
+        scales: { x: { ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } } }
+      }
+    });
+  }
+
+  // 2. Segmentación Campaña Navideña
+  const c2 = document.getElementById('chartAcadUpsellNavidad');
+  if (c2) {
+    destroyIf(c2);
+    new Chart(c2.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Listos Upsell (Aprob. 0 Deuda)', 'Multi-Programa', 'En Progreso', 'Riesgo / Inactivos'],
+        datasets: [{ data: [segUpsell, segMulti, segProgreso, segRiesgo], backgroundColor: ['#10b981', '#6366f1', '#38bdf8', '#f43f5e'], borderWidth: 0 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '62%',
+        plugins: { legend: { position: 'right', labels: { color: '#cbd5e1', font: { size: 10 } } } }
+      }
+    });
+  }
+
+  // 3. Ingresos vs Deuda por Canal
+  const c3 = document.getElementById('chartAcadCanalAsesora');
+  if (c3) {
+    destroyIf(c3);
+    const topCanales = Object.entries(canalMap).sort((a, b) => b[1].pagado - a[1].pagado).slice(0, 6);
+    new Chart(c3.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: topCanales.map(x => x[0]),
+        datasets: [
+          { label: 'Cobrado (S/)', data: topCanales.map(x => Math.round(x[1].pagado)), backgroundColor: 'rgba(56,189,248,0.8)', borderRadius: 4 },
+          { label: 'Deuda (S/)', data: topCanales.map(x => Math.round(x[1].deuda)), backgroundColor: 'rgba(245,158,11,0.8)', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } },
+        scales: { x: { ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } } }
+      }
+    });
+  }
+
+  // 4. Avance Académico (%) según Estado de Pago
+  const c4 = document.getElementById('chartAcadPagosAvance');
+  if (c4) {
+    destroyIf(c4);
+    const pagoEntries = Object.entries(pagoAvanceMap).filter(x => x[1].count >= 2).sort((a, b) => b[1].count - a[1].count).slice(0, 5);
+    new Chart(c4.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: pagoEntries.map(x => `${x[0]} (${x[1].count})`),
+        datasets: [{ label: 'Avance Promedio (%)', data: pagoEntries.map(x => Math.round(x[1].sum / x[1].count)), backgroundColor: 'rgba(16,185,129,0.75)', borderRadius: 6 }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { max: 100, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }, y: { ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } } }
+      }
+    });
+  }
 }
 
 // =========================================================================
@@ -8392,6 +8620,12 @@ async function syncGoogleSheetsLive(isSilent = false) {
           const normDni = normalizeDniHelper(row[1]); // Columna B: DNI
           if (normDni) {
             acadMap[normDni] = {
+              asesora: (row[4] || '').trim(),          // E: Asesora
+              origen: (row[5] || '').trim(),           // F: Origen
+              contado: (row[8] || '').trim(),          // I: CONTADO
+              monto_total: (row[9] || '0').trim(),     // J: MONTO TOTAL
+              monto_pagado: (row[10] || '0').trim(),   // K: MONTO PAGADO
+              debe: (row[11] || '0').trim(),           // L: DEBE
               plan: (row[12] || '').trim(),             // M: PLAN / PAQUETE
               cant_dip: (row[13] || '').trim(),         // N: CANT. DIPLOMADOS
               programas: (row[14] || '').trim(),        // O: PROGRAMAS QUE LLEVA
@@ -8405,7 +8639,10 @@ async function syncGoogleSheetsLive(isSilent = false) {
               pep: (row[22] || '').trim(),              // W: CURSOS ADICIONALES (PEP)
               obs: (row[23] || '').trim(),              // X: OBSERVACIONES TUTORIA
               progs_aprobados: (row[24] || '').trim(),  // Y: PROGRAMAS APROBADOS
-              estado_culminacion: (row[25] || '').trim() // Z: ESTADO DE CULMINACIÓN
+              estado_culminacion: (row[25] || '').trim(), // Z: ESTADO DE CULMINACIÓN
+              pagos: (row[29] || '').trim(),            // AD: PAGOS
+              situacion: (row[30] || '').trim(),        // AE: SITUACIÓN
+              deuda_actual: (row[31] || '0').trim()     // AF: DEUDA ACTUAL
             };
           }
         }
@@ -8524,7 +8761,13 @@ async function syncGoogleSheetsLive(isSilent = false) {
           nombre_comercial: matchFin ? matchFin.nombre_comercial : (am.programas || nd),
           diplomado_comercial: am.programas || (matchFin ? matchFin.diplomado_comercial : '-'),
           telefono: matchFin ? matchFin.telefono : '',
-          deuda_q10: matchFin ? matchFin.deuda_q10 : 0,
+          asesora: am.asesora || (matchFin ? matchFin.asesora : 'OTROS'),
+          origen: am.origen || 'OTROS',
+          monto_total: parseFloat((am.monto_total || '0').replace(/[^0-9.]/g, '')) || 0,
+          pagado_q10: parseFloat((am.monto_pagado || '0').replace(/[^0-9.]/g, '')) || (matchFin ? matchFin.pagado_q10 : 0),
+          deuda_q10: parseFloat((am.deuda_actual || am.debe || '0').replace(/[^0-9.]/g, '')) || (matchFin ? matchFin.deuda_q10 : 0),
+          pagos_estado: am.pagos || 'SIN DATO',
+          situacion: am.situacion || '',
           academico: {
             fuente: 'Q10_CAMPUS',
             fuente_label: am.plataforma || 'Campus Q10',
