@@ -37,6 +37,18 @@
     {
       "source": "/academico",
       "destination": "/academico.html"
+    },
+    {
+      "source": "/academico-radar",
+      "destination": "/academico-radar.html"
+    },
+    {
+      "source": "/academico-recaptacion",
+      "destination": "/academico-recaptacion.html"
+    },
+    {
+      "source": "/academico-padron",
+      "destination": "/academico-padron.html"
     }
   ],
   "headers": [

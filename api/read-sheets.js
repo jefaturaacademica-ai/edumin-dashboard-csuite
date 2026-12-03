@@ -122,14 +122,17 @@ function parseAndTransformCSV(csvText) {
 
     const idx = i;
     const fPago = obj['Fecha Pago Comercial'] || '';
-    const parts = fPago.split('/');
-    const mes = (parts.length >= 2 && monthsMap[parts[1]]) ? monthsMap[parts[1]] : 'Noviembre';
+    const mMatch = fPago.match(/(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})/);
+    const isoMatch = fPago.match(/(\d{4})-(\d{2})-(\d{2})/);
+    const mKey = mMatch ? mMatch[2].padStart(2, '0') : (isoMatch ? isoMatch[2] : '');
+    const mes = monthsMap[mKey] || 'Sin Fecha';
 
     const pactCom = parseNum(obj['Pactado Comercial']) || parseNum(obj['MONTO TOTAL']);
     const pagCom = parseNum(obj['Pagado Comercial']) || parseNum(obj['MONTO INICIAL']) || parseNum(obj['CUOTA 1']);
     const pactQ10 = parseNum(obj['Pactado Q10']) || pactCom;
-    const pagQ10 = parseNum(obj['Pagado Q10']) || pagCom;
+    const pagQ10 = parseNum(obj['Pagado Q10']);
     const deudaQ10 = parseNum(obj['Deuda Q10']) || parseNum(obj['DEBE']);
+    const finCobradoQ10 = Math.max(0, pagQ10 - pagCom);
 
     const c1 = pagCom > 0 ? pagCom : parseNum(obj['CUOTA 1']);
     const c2 = parseNum(obj['CUOTA 2']);
@@ -180,7 +183,7 @@ function parseAndTransformCSV(csvText) {
       fechas_cada_pago_q10: obj['Fecha cada pago Q10'] || '',
       pactado_comercial: pactCom,
       pagado_comercial: pagCom,
-      financiamiento_q10: parseNum(obj['Financiamiento']),
+      financiamiento_q10: finCobradoQ10,
       pactado_q10: pactQ10,
       pagado_q10: pagQ10,
       deuda_q10: deudaQ10,
