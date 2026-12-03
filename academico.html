@@ -1147,48 +1147,6 @@
 
       </div>
 
-      <!-- ========================================================================= -->
-      <!-- BARRA DE FILTROS CRUZADOS POR MES DE INGRESO (COHORTES CUADRO GIGANTE)   -->
-      <!-- ========================================================================= -->
-      <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 space-y-2.5">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-white flex items-center gap-1.5 mr-1">
-              <i class="fa-regular fa-calendar-check text-blue-400"></i> Mes de Ingreso:
-            </span>
-            <button onclick="setMonthPreset('ALL')" id="monthPresetAll" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition shadow cursor-pointer">
-              Todos los Meses (304)
-            </button>
-            <button onclick="setMonthPreset('EXCLUDE_RECENT')" id="monthPresetExclude" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition flex items-center gap-1.5 cursor-pointer shadow-sm" title="Excluye Noviembre, Octubre, Septiembre y Agosto para ver la deuda histórica real de alumnos antiguos">
-              <i class="fa-solid fa-filter-circle-xmark text-amber-400"></i> Excluir Recientes (Ago, Set, Oct, Nov)
-            </button>
-            <button onclick="setMonthPreset('ONLY_RECENT')" id="monthPresetRecent" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 transition flex items-center gap-1.5 cursor-pointer shadow-sm" title="Ver solo los 4 meses recientes que tienen cuotas por vencer al día">
-              <i class="fa-solid fa-bolt text-cyan-400"></i> Solo Recientes (Ago - Nov)
-            </button>
-          </div>
-
-          <div class="text-[11px] text-slate-400 flex items-center gap-2">
-            <span id="monthFilterStatusText" class="font-semibold text-blue-400">Mostrando 12 de 12 meses (304 alumnos)</span>
-          </div>
-        </div>
-
-        <!-- PILLS INDIVIDUALES POR CADA MES -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/60" id="monthPillsContainer">
-          <button onclick="toggleMonthPill('Enero')" id="mpill-Enero" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-blue-600 text-white shadow shadow-blue-600/30 border border-blue-400 cursor-pointer">Ene (23)</button>
-          <button onclick="toggleMonthPill('Febrero')" id="mpill-Febrero" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-blue-600 text-white shadow shadow-blue-600/30 border border-blue-400 cursor-pointer">Feb (19)</button>
-          <button onclick="toggleMonthPill('Marzo')" id="mpill-Marzo" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-blue-600 text-white shadow shadow-blue-600/30 border border-blue-400 cursor-pointer">Mar (14)</button>
-          <button onclick="toggleMonthPill('Abril')" id="mpill-Abril" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-blue-600 text-white shadow shadow-blue-600/30 border border-blue-400 cursor-pointer">Abr (15)</button>
-          <button onclick="toggleMonthPill('Mayo')" id="mpill-Mayo" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-blue-600 text-white shadow shadow-blue-600/30 border border-blue-400 cursor-pointer">May (23)</button>
-          <button onclick="toggleMonthPill('Junio')" id="mpill-Junio" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-blue-600 text-white shadow shadow-blue-600/30 border border-blue-400 cursor-pointer">Jun (32)</button>
-          <button onclick="toggleMonthPill('Julio')" id="mpill-Julio" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-blue-600 text-white shadow shadow-blue-600/30 border border-blue-400 cursor-pointer">Jul (22)</button>
-          <button onclick="toggleMonthPill('Agosto')" id="mpill-Agosto" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Ago (42)</button>
-          <button onclick="toggleMonthPill('Septiembre')" id="mpill-Septiembre" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Set (41)</button>
-          <button onclick="toggleMonthPill('Octubre')" id="mpill-Octubre" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Oct (38)</button>
-          <button onclick="toggleMonthPill('Noviembre')" id="mpill-Noviembre" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Nov (31)</button>
-          <button onclick="toggleMonthPill('Diciembre')" id="mpill-Diciembre" class="month-pill px-2.5 py-1 text-xs rounded-lg font-bold transition bg-cyan-600 text-white shadow shadow-cyan-600/30 border border-cyan-400 cursor-pointer">Dic (4)</button>
-        </div>
-      </div>
-
       <!-- THE GIANT MATRIX TABLE -->
       <div class="overflow-x-auto rounded-xl border border-slate-800 custom-scrollbar max-h-[750px]">
         <table class="w-full text-left text-xs whitespace-nowrap" id="giantTable">
@@ -2439,6 +2397,15 @@
           <button onclick="downloadAcademicReportCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-file-csv text-emerald-400"></i> Exportar Hoja CSV
           </button>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
     </div>
@@ -2554,6 +2521,33 @@
           </div>
         </div>
 
+        <!-- 4 TARJETAS DE CRUCE PAGO COMPLETO / ABANDONO / DEUDA -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div onclick="openRecaptacionBucket('UPSELL')" class="p-3.5 rounded-xl bg-slate-950/80 border border-emerald-500/30 hover:border-emerald-400 cursor-pointer transition">
+            <div class="text-[10px] text-emerald-300 font-bold uppercase">✅ Pagaron Completo → Terminaron</div>
+            <div id="kpiAcadPagoCompTerminaron" class="text-xl font-black text-emerald-400 font-mono mt-1">--</div>
+            <div id="kpiAcadPagoCompTerminaronSub" class="text-[11px] text-slate-300 mt-0.5">De -- con pago completo</div>
+          </div>
+
+          <div onclick="openRecaptacionBucket('INCOMPLETOS')" class="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/30 hover:border-amber-400 cursor-pointer transition">
+            <div class="text-[10px] text-amber-300 font-bold uppercase">⚠️ Pagaron Completo → Abandonaron</div>
+            <div id="kpiAcadPagoCompAbandonaron" class="text-xl font-black text-amber-400 font-mono mt-1">--</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">&gt;30d o sin ingresos (al día)</div>
+          </div>
+
+          <div onclick="openRecaptacionBucket('DEUDORES')" class="p-3.5 rounded-xl bg-slate-950/80 border border-rose-500/30 hover:border-rose-400 cursor-pointer transition">
+            <div class="text-[10px] text-rose-300 font-bold uppercase">🚨 Deben Dinero y Dejaron de Lado</div>
+            <div id="kpiAcadDeudaAbandonaron" class="text-xl font-black text-rose-400 font-mono mt-1">--</div>
+            <div id="kpiAcadDeudaAbandonaronSub" class="text-[11px] text-slate-300 mt-0.5">S/ -- en riesgo de impago</div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-purple-500/30">
+            <div class="text-[10px] text-purple-300 font-bold uppercase">🎓 Tasa de Culminación Real</div>
+            <div id="kpiAcadTasaCulm" class="text-xl font-black text-purple-400 font-mono mt-1">--%</div>
+            <div id="kpiAcadTasaCulmSub" class="text-[11px] text-slate-300 mt-0.5">-- aprobaron completo</div>
+          </div>
+        </div>
+
         <!-- 4 GRÁFICOS FINANCIERO-ACADÉMICOS -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
@@ -2595,6 +2589,15 @@
             </div>
             <div class="relative h-56 w-full"><canvas id="chartAcadPagosAvance"></canvas></div>
           </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
 
@@ -2622,6 +2625,15 @@
           <div class="relative h-56 w-full">
             <canvas id="chartAcadEscuelas"></canvas>
           </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
 
@@ -2647,6 +2659,15 @@
           </div>
           <div class="relative h-56 w-full">
             <canvas id="chartAcadNotas"></canvas>
+          </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
           </div>
         </div>
       </div>
@@ -2700,6 +2721,15 @@
             <span id="recapSubUpsell" class="text-xs font-semibold text-emerald-300 font-mono">-- con 1 diplomado</span>
           </div>
           <p class="text-[11px] text-slate-300">Ya acabaron y pagaron al 100%. Cartera caliente para vender 2do diplomado o paquete Full/Ilimitado.</p>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
 
@@ -2759,6 +2789,15 @@
         <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800/80">
           <span id="recapTableFooterCount">Mostrando -- estudiantes</span>
           <span class="text-amber-300 font-mono text-[11px]">Datos 100% reales leídos de la hoja ACADEMICO</span>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
 
@@ -2822,6 +2861,15 @@
         <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800/80">
           <span id="acadTableCount">Mostrando -- estudiantes</span>
           <span class="text-cyan-400 font-mono text-[11px]">Sincronizado con Hoja ACADEMICO en tiempo real</span>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
     </div>
@@ -3253,9 +3301,9 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
         if (currentGiantFilter === 'CON_DEUDA' && r.deuda_q10 <= 0) return false;
         if (currentGiantFilter === 'CON_FINANCIAMIENTO' && r.financiamiento_q10 <= 0) return false;
 
-        // Month Filter
+        // Month Filter (Controlado 100% desde Slicers de la izquierda)
         const mes = r.mes_ingreso || 'Otros';
-        if (!activeMonths.has(mes)) return false;
+        if (typeof biFilterMonths !== 'undefined' && biFilterMonths.size < 12 && !biFilterMonths.has(mes)) return false;
 
         // Left Slicers sync (Asesora, Enfoque de Programa, Modalidad, Estado, Canal)
         if (typeof biFilterAsesora !== 'undefined' && biFilterAsesora !== 'ALL' && (r.asesora || '') !== biFilterAsesora) return false;
@@ -7874,6 +7922,8 @@ function initAcademicSuite() {
   let activos = 0, alerta = 0, critico = 0, sinIngresos = 0, soloMas30d = 0, egresados = 0;
   let iaCount = 0, dipCount = 0, deudaCount = 0, upsellSinDeuda = 0, upsell1Dip = 0, incompletosSinDeuda = 0;
   let sumPagado = 0, sumPactado = 0, sumDeuda = 0, sumRiesgoCobrado = 0;
+  let pagoCompTotal = 0, pagoCompTerminaron = 0, pagoCompAbandonaron = 0;
+  let deudaAbandonaron = 0, deudaAbandonaronMonto = 0;
 
   data.forEach(s => {
     const a = s.academico || {};
@@ -7892,7 +7942,17 @@ function initAcademicSuite() {
     if (isIA) iaCount++;
     else dipCount++;
 
-    if (deuda > 0) deudaCount++;
+    if (deuda > 0) {
+      deudaCount++;
+      if (!a.es_culminado && sem === 'CRITICO') {
+        deudaAbandonaron++;
+        deudaAbandonaronMonto += deuda;
+      }
+    } else {
+      pagoCompTotal++;
+      if (sem === 'EGRESADO' || a.es_culminado) pagoCompTerminaron++;
+      else if (sem === 'CRITICO') pagoCompAbandonaron++;
+    }
 
     if (sem === 'EGRESADO' || a.es_culminado) {
       egresados++;
@@ -7948,6 +8008,15 @@ function initAcademicSuite() {
   setTxt('kpiAcadUpsellSub', `${upsell1Dip} con 1 solo programa (0 deuda)`);
   setTxt('kpiAcadRecaudadoTotal', 'S/ ' + sumPagado.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   setTxt('kpiAcadPactadoSub', `De S/ ${sumPactado.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} pactado (${sumPactado > 0 ? ((sumPagado / sumPactado) * 100).toFixed(1) : '0.0'}%)`);
+
+  // Nuevos KPIs solicitados (Pago Completo Terminaron/Abandonaron, Deuda Abandonaron, Tasa Culminación)
+  setTxt('kpiAcadPagoCompTerminaron', `${pagoCompTerminaron} Alumnos`);
+  setTxt('kpiAcadPagoCompTerminaronSub', `De ${pagoCompTotal} con pago completo (${pagoCompTotal > 0 ? ((pagoCompTerminaron / pagoCompTotal) * 100).toFixed(1) : '0.0'}%)`);
+  setTxt('kpiAcadPagoCompAbandonaron', `${pagoCompAbandonaron} Alumnos`);
+  setTxt('kpiAcadDeudaAbandonaron', `${deudaAbandonaron} Alumnos`);
+  setTxt('kpiAcadDeudaAbandonaronSub', `S/ ${Math.round(deudaAbandonaronMonto).toLocaleString('en-US')} en riesgo de impago`);
+  setTxt('kpiAcadTasaCulm', `${total > 0 ? ((egresados / total) * 100).toFixed(1) : '0.0'}%`);
+  setTxt('kpiAcadTasaCulmSub', `${egresados} de ${total} culminaron`);
 
   // Contadores dinámicos de los botones del Padrón
   setTxt('btnAcadAllCount', String(total));
@@ -8253,6 +8322,42 @@ function renderAcademicCharts(data, activos, alerta, critico, egresados, deudaCo
         scales: {
           x: { max: 100, ticks: { color: '#94a3b8', callback: v => v + '%' }, grid: { color: '#1e293b' } },
           y: { ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  // 9. Top Diplomados que Llevan en Mayoría
+  const c9 = document.getElementById('chartAcadTopDiplomados');
+  if (c9) {
+    destroyChart(c9);
+    const dipFreq = {};
+    data.forEach(s => {
+      const dName = (typeof cleanDiplomadoName === 'function')
+        ? cleanDiplomadoName(s.diplomado_comercial || (s.academico || {}).diplomado || 'Otros')
+        : (s.diplomado_comercial || 'Otros');
+      dipFreq[dName] = (dipFreq[dName] || 0) + 1;
+    });
+    const topDips = Object.entries(dipFreq).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    new Chart(c9, {
+      type: 'bar',
+      data: {
+        labels: topDips.map(x => x[0].length > 36 ? x[0].substring(0, 36) + '...' : x[0]),
+        datasets: [{
+          label: 'Alumnos',
+          data: topDips.map(x => x[1]),
+          backgroundColor: 'rgba(99,102,241,0.85)',
+          borderRadius: 5
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+          y: { ticks: { color: '#e2e8f0', font: { size: 10, weight: 'bold' } }, grid: { display: false } }
         }
       }
     });
@@ -9509,6 +9614,15 @@ window.addEventListener('DOMContentLoaded', () => {
             <span id="expBadgeEstado" class="px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase bg-emerald-950 text-emerald-300 border border-emerald-500/40">-</span>
           </div>
           <div id="expStudentSub" class="text-xs text-slate-400 mt-0.5 font-mono">-</div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
       <button onclick="closeStudent360()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer">
@@ -9566,6 +9680,15 @@ window.addEventListener('DOMContentLoaded', () => {
           <a id="expBtnCobranzaWs" href="#" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
             <i class="fa-brands fa-whatsapp text-sm"></i> Contactar por WhatsApp
           </a>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
 
@@ -9623,6 +9746,15 @@ window.addEventListener('DOMContentLoaded', () => {
           <a id="expBtnTutoriaWs" href="#" target="_blank" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
             <i class="fa-brands fa-whatsapp text-sm"></i> Enviar WhatsApp
           </a>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2 lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-indigo-400"></i> Top Diplomados y Programas que Llevan en Mayoría (Hoja ACADEMICO)
+              </h4>
+              <span class="text-[10px] text-indigo-300 font-mono">Cantidad de Alumnos por Programa</span>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="chartAcadTopDiplomados"></canvas></div>
+          </div>
         </div>
       </div>
 
