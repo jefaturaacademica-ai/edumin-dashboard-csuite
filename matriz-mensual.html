@@ -1115,7 +1115,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <!-- PROMINENT BUTTON: VER SOLO ALUMNOS QUE DEBEN DINERO -->
           <button id="filterBtnDeuda" onclick="setGiantFilter('CON_DEUDA')" class="px-4 py-2 rounded-xl text-xs font-black bg-rose-600 hover:bg-rose-500 text-white transition shadow-lg shadow-rose-600/30 flex items-center gap-2 border border-rose-400/50">
-            <i class="fa-solid fa-triangle-exclamation text-amber-300 text-sm"></i> Ver Solo Quienes Deben Dinero (53)
+            <i class="fa-solid fa-triangle-exclamation text-amber-300 text-sm"></i> Ver Solo Quienes Deben Dinero (<span id="btnFilterConDeudaCount">53</span>)
           </button>
 
           <button id="filterBtnAll" onclick="setGiantFilter('ALL')" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition shadow">
@@ -3623,7 +3623,10 @@ function switchMainTab(tab, updateUrl = true, evt = null) {
       if (elPag) elPag.innerText = `S/ ${f_pag.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
       if (elPagSub) elPagSub.innerText = `${f_promesa > 0 ? (f_pag/f_promesa*100).toFixed(1) : 0}% Cobrado Efectivo Q10`;
       if (elDeu) elDeu.innerText = `S/ ${f_deu.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
-      if (elDeuSub) elDeuSub.innerText = `${filtered.filter(x => x.deuda_q10 > 0).length} con deuda activa`;
+      const activeDebtorsCount = filtered.filter(x => x.deuda_q10 > 0).length;
+      if (elDeuSub) elDeuSub.innerText = `${activeDebtorsCount} con deuda activa`;
+      const elBtnDeudaCnt = document.getElementById('btnFilterConDeudaCount');
+      if (elBtnDeudaCnt) elBtnDeudaCnt.innerText = activeDebtorsCount;
       if (elBrecha) elBrecha.innerText = `S/ ${f_brecha.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
 
       renderGiantTable(filtered);
@@ -10270,6 +10273,17 @@ window.addEventListener('DOMContentLoaded', () => {
   </div>
 </div>
 
+
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        if (typeof switchMainTab === 'function') {
+          switchMainTab('comparativo', false);
+        }
+      }, 50);
+    });
+  </script>
 
 </body>
 </html>
