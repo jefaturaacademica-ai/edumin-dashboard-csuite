@@ -694,15 +694,14 @@
           </div>
         </div>
 
-        <!-- CARD 3: AL CONTADO VS FINANCIAMIENTO -->
-        <div class="glass-card p-3.5 space-y-1 border-t-2 border-t-teal-500">
-          <div class="text-[10px] font-bold uppercase text-teal-400">Al Contado vs. Financiamiento</div>
-          <div class="flex items-baseline justify-between">
-            <span id="biKpiContado" class="text-lg font-black text-teal-300 font-mono">S/ 71,989.00</span>
-            <span id="biKpiContadoSub" class="text-[10px] text-slate-400 font-semibold">195 Alumnos Contado</span>
-          </div>
-          <div class="text-[10px] text-cyan-300 font-semibold">
-            Cuotas Q10: <span id="biKpiFin" class="font-mono font-bold text-cyan-400">S/ 33,552.00</span>
+        <!-- CARD 3: EFICIENCIA DE COBRANZA -->
+        <div class="glass-card p-3.5 space-y-1 border-t-2 border-t-amber-500">
+          <div class="text-[10px] font-bold uppercase text-amber-400">Eficiencia de Cobranza</div>
+          <div id="biKpiEfic" class="text-xl font-black text-amber-400 font-mono">82.5%</div>
+          <div class="flex items-center gap-2 text-[10px] text-slate-400 font-semibold">
+            <span>Cobrado vs Pactado</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-teal-300">Contado: <span id="biKpiContado" class="font-mono">S/ 71,989.00</span></span>
           </div>
         </div>
 
@@ -744,13 +743,12 @@
               </span>
               <span id="c1EficBadge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono">100%</span>
             </div>
-            <div class="mt-2 flex items-baseline justify-between">
-              <div class="text-[11px] text-slate-400">Pactado: <span id="c1Pactado" class="font-mono text-white font-bold text-sm">S/ 104,178</span></div>
-              <div class="text-[11px] text-emerald-400 font-bold">Cobrado: <span id="c1Pagado" class="font-mono text-sm">S/ 104,178</span></div>
+            <div class="mt-2 text-sm font-black font-mono">
+              <span id="c1Pagado" class="text-emerald-400">S/ 0</span> <span class="text-slate-500 text-xs">/ <span id="c1Pactado">S/ 0</span></span>
             </div>
             <div class="mt-1.5 pt-1.5 border-t border-slate-800/80 text-[10px] text-slate-400 flex justify-between items-center">
-              <span>Saldo: <span id="c1Debe" class="font-mono text-emerald-400 font-bold">S/ 0.00</span></span>
-              <span id="c1Alumnos" class="text-indigo-300 font-medium group-hover:underline">292 alumnos <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
+              <span>Deuda: <span id="c1Debe" class="font-mono text-emerald-400 font-bold">S/ 0.00</span></span>
+              <span id="c1Alumnos" class="text-indigo-300 font-medium group-hover:underline">0 alumnos <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
             </div>
           </div>
 
@@ -762,12 +760,11 @@
               </span>
               <span id="c2EficBadge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40 font-mono">56.2%</span>
             </div>
-            <div class="mt-2 flex items-baseline justify-between">
-              <div class="text-[11px] text-slate-400">Pactado: <span id="c2Pactado" class="font-mono text-white font-bold text-sm">S/ 34,106</span></div>
-              <div class="text-[11px] text-emerald-400 font-bold">Cobrado: <span id="c2Pagado" class="font-mono text-sm">S/ 19,162</span></div>
+            <div class="mt-2 text-sm font-black font-mono">
+              <span id="c2Pagado" class="text-emerald-400">S/ 19,162</span> <span class="text-slate-500 text-xs">/ <span id="c2Pactado">S/ 34,106</span></span>
             </div>
             <div class="mt-1.5 pt-1.5 border-t border-slate-800/80 text-[10px] text-slate-400 flex justify-between items-center">
-              <span>Saldo: <span id="c2Debe" class="font-mono text-rose-400 font-bold">S/ 14,944</span></span>
+              <span>Deuda: <span id="c2Debe" class="font-mono text-rose-400 font-bold">S/ 14,944</span></span>
               <span id="c2Alumnos" class="text-indigo-300 font-medium group-hover:underline">107 alumnos <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
             </div>
           </div>
@@ -780,12 +777,11 @@
               </span>
               <span id="c3EficBadge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono">39.7%</span>
             </div>
-            <div class="mt-2 flex items-baseline justify-between">
-              <div class="text-[11px] text-slate-400">Pactado: <span id="c3Pactado" class="font-mono text-white font-bold text-sm">S/ 20,441</span></div>
-              <div class="text-[11px] text-emerald-400 font-bold">Cobrado: <span id="c3Pagado" class="font-mono text-sm">S/ 8,120</span></div>
+            <div class="mt-2 text-sm font-black font-mono">
+              <span id="c3Pagado" class="text-emerald-400">S/ 8,120</span> <span class="text-slate-500 text-xs">/ <span id="c3Pactado">S/ 20,441</span></span>
             </div>
             <div class="mt-1.5 pt-1.5 border-t border-slate-800/80 text-[10px] text-slate-400 flex justify-between items-center">
-              <span>Saldo: <span id="c3Debe" class="font-mono text-rose-400 font-bold">S/ 12,321</span></span>
+              <span>Deuda: <span id="c3Debe" class="font-mono text-rose-400 font-bold">S/ 12,321</span></span>
               <span id="c3Alumnos" class="text-indigo-300 font-medium group-hover:underline">59 alumnos <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
             </div>
           </div>
@@ -798,12 +794,11 @@
               </span>
               <span id="c4EficBadge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono">26.0%</span>
             </div>
-            <div class="mt-2 flex items-baseline justify-between">
-              <div class="text-[11px] text-slate-400">Pactado: <span id="c4Pactado" class="font-mono text-white font-bold text-sm">S/ 6,000</span></div>
-              <div class="text-[11px] text-emerald-400 font-bold">Cobrado: <span id="c4Pagado" class="font-mono text-sm">S/ 1,560</span></div>
+            <div class="mt-2 text-sm font-black font-mono">
+              <span id="c4Pagado" class="text-emerald-400">S/ 1,560</span> <span class="text-slate-500 text-xs">/ <span id="c4Pactado">S/ 6,000</span></span>
             </div>
             <div class="mt-1.5 pt-1.5 border-t border-slate-800/80 text-[10px] text-slate-400 flex justify-between items-center">
-              <span>Saldo: <span id="c4Debe" class="font-mono text-rose-400 font-bold">S/ 4,440</span></span>
+              <span>Deuda: <span id="c4Debe" class="font-mono text-rose-400 font-bold">S/ 4,440</span></span>
               <span id="c4Alumnos" class="text-indigo-300 font-medium group-hover:underline">16 alumnos <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
             </div>
           </div>
@@ -5358,7 +5353,7 @@ function applyBiFilters() {
   let c4Pact = 0, c4Pag = 0, c4Deu = 0, c4Count = 0;
 
   filtered.forEach(r => {
-    if ((r.c1 || 0) > 0) { c1Count++; c1Pact += r.c1; c1Pag += (r.c1_pagado || 0); c1Deu += (r.c1_debe || 0); }
+    if ((r.c1 || 0) > 0 && (r.c2 || 0) > 0) { c1Count++; c1Pact += r.c1; c1Pag += (r.c1_pagado || 0); c1Deu += (r.c1_debe || 0); }
     if ((r.c2 || 0) > 0) { c2Count++; c2Pact += r.c2; c2Pag += (r.c2_pagado || 0); c2Deu += (r.c2_debe || 0); }
     if ((r.c3 || 0) > 0) { c3Count++; c3Pact += r.c3; c3Pag += (r.c3_pagado || 0); c3Deu += (r.c3_debe || 0); }
     if ((r.c4 || 0) > 0) { c4Count++; c4Pact += r.c4; c4Pag += (r.c4_pagado || 0); c4Deu += (r.c4_debe || 0); }
