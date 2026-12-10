@@ -4911,18 +4911,18 @@ function createBiCharts() {
     biCharts.cuotasStacked = new Chart(ctxCuotas, {
       type: 'bar',
       data: {
-        labels: ['Cuota 01 (Inicial)', 'Cuota 02', 'Cuota 03', 'Cuota 04'],
+        labels: ['Pago al Contado', 'Cuota 01 (Inicial)', 'Cuota 02', 'Cuota 03', 'Cuota 04'],
         datasets: [
           {
             label: 'Cobrado Real (Q10)',
-            data: [0, 0, 0, 0],
+            data: [0, 0, 0, 0, 0],
             backgroundColor: '#10b981',
             hoverBackgroundColor: '#059669',
             borderRadius: 4
           },
           {
             label: 'Saldo Deudor Pendiente',
-            data: [0, 0, 0, 0],
+            data: [0, 0, 0, 0, 0],
             backgroundColor: '#f43f5e',
             hoverBackgroundColor: '#e11d48',
             borderRadius: 4
@@ -5405,10 +5405,21 @@ function applyBiFilters() {
   updateCuotaCard('c3Pactado', 'c3Pagado', 'c3Debe', 'c3Alumnos', 'c3EficBadge', c3Pact, c3Pag, c3Deu, c3Count);
   updateCuotaCard('c4Pactado', 'c4Pagado', 'c4Debe', 'c4Alumnos', 'c4EficBadge', c4Pact, c4Pag, c4Deu, c4Count);
 
-  // Update biCharts.cuotasStacked
+  // Update biCharts.cuotasStacked (separando Pago al Contado vs Cuota 01 Inicial)
   if (biCharts.cuotasStacked) {
-    biCharts.cuotasStacked.data.datasets[0].data = [c1Pag, c2Pag, c3Pag, c4Pag];
-    biCharts.cuotasStacked.data.datasets[1].data = [c1Deu, c2Deu, c3Deu, c4Deu];
+    let contadoPag = 0, contadoDeu = 0, c1OnlyPag = 0, c1OnlyDeu = 0;
+    filtered.forEach(r => {
+      const isContado = (r.c2 || 0) <= 0 && (r.c3 || 0) <= 0 && (r.c4 || 0) <= 0;
+      if (isContado) {
+        contadoPag += (r.c1_pagado || 0);
+        contadoDeu += (r.c1_debe || 0);
+      } else {
+        c1OnlyPag += (r.c1_pagado || 0);
+        c1OnlyDeu += (r.c1_debe || 0);
+      }
+    });
+    biCharts.cuotasStacked.data.datasets[0].data = [contadoPag, c1OnlyPag, c2Pag, c3Pag, c4Pag];
+    biCharts.cuotasStacked.data.datasets[1].data = [contadoDeu, c1OnlyDeu, c2Deu, c3Deu, c4Deu];
     biCharts.cuotasStacked.update();
   }
 
@@ -10275,17 +10286,6 @@ window.addEventListener('DOMContentLoaded', () => {
   </div>
 </div>
 
-
-
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => {
-        if (typeof switchMainTab === 'function') {
-          switchMainTab('flujo', false);
-        }
-      }, 50);
-    });
-  </script>
 
 </body>
 </html>
