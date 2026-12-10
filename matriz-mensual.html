@@ -667,62 +667,43 @@
       <!-- ===================================================================== -->
       <!-- SCORECARDS: 8 TARJETAS EJECUTIVAS SUPERIORES                          -->
       <!-- ===================================================================== -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         
-        <!-- CARD 1: VENTAS TOTALES -->
-        <div class="glass-card p-3 space-y-0.5 border-t-2 border-t-blue-500">
-          <div class="text-[10px] font-bold uppercase text-slate-400 truncate">Ventas Pactadas</div>
-          <div id="biKpiPactado" class="text-base font-black text-white font-mono">S/ 171,402.00</div>
-          <div id="biKpiPactadoSub" class="text-[9px] text-blue-400 font-semibold truncate">306 Alumnos</div>
+        <!-- CARD 1: VENTAS PACTADAS -->
+        <div class="glass-card p-3.5 space-y-1 border-t-2 border-t-blue-500">
+          <div class="text-[10px] font-bold uppercase text-slate-400">Ventas Pactadas</div>
+          <div id="biKpiPactado" class="text-xl font-black text-white font-mono">S/ 171,402.00</div>
+          <div class="flex items-center gap-2 text-[10px] text-blue-400 font-semibold">
+            <span id="biKpiPactadoSub">306 Alumnos</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-purple-300">Ticket: <span id="biKpiTicket">S/ 560.14</span></span>
+          </div>
         </div>
 
-        <!-- CARD 2: RECAUDACIÓN REAL -->
-        <div class="glass-card p-3 space-y-0.5 border-t-2 border-t-emerald-500 bg-emerald-950/10">
-          <div class="text-[10px] font-bold uppercase text-emerald-400 truncate">Recaudado Q10</div>
-          <div id="biKpiRecaudado" class="text-base font-black text-emerald-400 font-mono">S/ 141,467.00</div>
-          <div id="biKpiRecaudadoSub" class="text-[9px] text-emerald-300 font-semibold truncate">Cobro Efectivo</div>
+        <!-- CARD 2: TOTAL DEUDA PAGADA (RECAUDADO / PACTADO) -->
+        <div class="glass-card p-3.5 space-y-1 border-t-2 border-t-emerald-500 bg-emerald-950/10">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase text-emerald-400">Total Deuda Pagada (Recaudado / Pactado)</span>
+            <span id="biKpiEfic" class="text-xs font-black text-amber-400 font-mono">82.5%</span>
+          </div>
+          <div class="text-xl font-black text-emerald-400 font-mono">
+            <span id="biKpiRecaudado">S/ 141,467.00</span> <span class="text-slate-500 text-sm">/ S/ 171,402.00</span>
+          </div>
+          <div class="text-[10px] text-rose-400 font-semibold">
+            Saldo Deudor: <span id="biKpiDeuda" class="font-mono font-bold">S/ 29,935.00</span> (<span id="biKpiDeudaSub">53 Con Saldo</span>)
+          </div>
         </div>
 
-        <!-- CARD 3: SALDO DEUDOR -->
-        <div class="glass-card p-3 space-y-0.5 border-t-2 border-t-rose-500 bg-rose-950/10">
-          <div class="text-[10px] font-bold uppercase text-rose-400 truncate">Saldo Deudor</div>
-          <div id="biKpiDeuda" class="text-base font-black text-rose-400 font-mono">S/ 29,935.00</div>
-          <div id="biKpiDeudaSub" class="text-[9px] text-rose-300 font-semibold truncate">53 Con Saldo</div>
-        </div>
-
-        <!-- CARD 4: TASA DE COBRANZA -->
-        <div class="glass-card p-3 space-y-0.5 border-t-2 border-t-amber-500">
-          <div class="text-[10px] font-bold uppercase text-amber-400 truncate">Efic. Cobranza</div>
-          <div id="biKpiEfic" class="text-base font-black text-amber-400 font-mono">82.5%</div>
-          <div id="biKpiEficSub" class="text-[9px] text-slate-400 font-semibold truncate">vs Pactado</div>
-        </div>
-
-        <!-- CARD 5: MATRICULADOS -->
-        <div class="glass-card p-3 space-y-0.5 border-t-2 border-t-indigo-500">
-          <div class="text-[10px] font-bold uppercase text-slate-400 truncate">Matriculados</div>
-          <div id="biKpiAlumnos" class="text-base font-black text-white font-mono">306</div>
-          <div id="biKpiAlumnosSub" class="text-[9px] text-indigo-400 font-semibold truncate">Alumnos 2026</div>
-        </div>
-
-        <!-- CARD 6: COBROS CONTADO -->
-        <div class="glass-card p-3 space-y-0.5 border-t-2 border-t-teal-500">
-          <div class="text-[10px] font-bold uppercase text-teal-400 truncate">Al Contado</div>
-          <div id="biKpiContado" class="text-base font-black text-teal-300 font-mono">S/ 71,989.00</div>
-          <div id="biKpiContadoSub" class="text-[9px] text-slate-400 font-semibold truncate">195 Alumnos</div>
-        </div>
-
-        <!-- CARD 7: FINANCIAMIENTO COBRADO -->
-        <div class="glass-card p-3 space-y-0.5 border-t-2 border-t-cyan-500">
-          <div class="text-[10px] font-bold uppercase text-cyan-400 truncate">Financiamiento</div>
-          <div id="biKpiFin" class="text-base font-black text-cyan-400 font-mono">S/ 33,552.00</div>
-          <div id="biKpiFinSub" class="text-[9px] text-cyan-300 font-semibold truncate">Cuotas Q10</div>
-        </div>
-
-        <!-- CARD 8: TICKET PROMEDIO -->
-        <div class="glass-card p-3 space-y-0.5 border-t-2 border-t-purple-500">
-          <div class="text-[10px] font-bold uppercase text-purple-400 truncate">Ticket Promedio</div>
-          <div id="biKpiTicket" class="text-base font-black text-purple-300 font-mono">S/ 560.14</div>
-          <div id="biKpiTicketSub" class="text-[9px] text-slate-400 font-semibold truncate">Por Alumno</div>
+        <!-- CARD 3: AL CONTADO VS FINANCIAMIENTO -->
+        <div class="glass-card p-3.5 space-y-1 border-t-2 border-t-teal-500">
+          <div class="text-[10px] font-bold uppercase text-teal-400">Al Contado vs. Financiamiento</div>
+          <div class="flex items-baseline justify-between">
+            <span id="biKpiContado" class="text-lg font-black text-teal-300 font-mono">S/ 71,989.00</span>
+            <span id="biKpiContadoSub" class="text-[10px] text-slate-400 font-semibold">195 Alumnos Contado</span>
+          </div>
+          <div class="text-[10px] text-cyan-300 font-semibold">
+            Cuotas Q10: <span id="biKpiFin" class="font-mono font-bold text-cyan-400">S/ 33,552.00</span>
+          </div>
         </div>
 
       </div>
